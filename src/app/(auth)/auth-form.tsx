@@ -1,0 +1,136 @@
+"use client";
+
+import Link from "next/link";
+import { useActionState } from "react";
+import { requestPasswordReset, setNewPassword, signIn, type FormState } from "../actions";
+
+const formStyle: React.CSSProperties = { display: "flex", flexDirection: "column", gap: 20 };
+
+function Heading({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
+  return (
+    <div>
+      <p className="eyebrow" style={{ marginBottom: 12 }}>
+        {eyebrow}
+      </p>
+      <h1 className="page-title" style={{ marginBottom: 10 }}>
+        {title}
+      </h1>
+      <p className="page-lead">{lead}</p>
+    </div>
+  );
+}
+
+function ErrorMessage({ state }: { state: FormState }) {
+  if (!state?.error) return null;
+  return (
+    <p className="notice" role="alert">
+      {state.error}
+    </p>
+  );
+}
+
+export function LoginForm() {
+  const [state, action, pending] = useActionState(signIn, undefined);
+  return (
+    <form action={action} style={formStyle}>
+      <Heading
+        eyebrow="Espace interne"
+        title="Bienvenue chez Solavi Group"
+        lead="Connectez-vous pour accéder aux outils de l’entreprise."
+      />
+      <div className="field">
+        <label htmlFor="email">Adresse e-mail</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="prenom.nom@solavigroup.com"
+          className="input"
+        />
+      </div>
+      <div className="field">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+          <label htmlFor="password">Mot de passe</label>
+          <Link href="/mot-de-passe-oublie" style={{ fontSize: 14 }}>
+            Mot de passe oublié ?
+          </Link>
+        </div>
+        <input id="password" name="password" type="password" autoComplete="current-password" className="input" />
+      </div>
+      <ErrorMessage state={state} />
+      <button type="submit" className="btn btn--primary" style={{ fontSize: 16 }}>
+        {pending ? "Connexion…" : "Se connecter"}
+      </button>
+      <p
+        className="muted"
+        style={{ paddingTop: 16, borderTop: "1px solid var(--hairline)", fontSize: 14, lineHeight: 1.55 }}
+      >
+        Pas encore de compte ? Les accès sont créés par un administrateur de Solavi Group.
+      </p>
+    </form>
+  );
+}
+
+export function ForgotPasswordForm() {
+  const [state, action, pending] = useActionState(requestPasswordReset, undefined);
+  return (
+    <form action={action} style={formStyle}>
+      <Heading
+        eyebrow="Espace interne"
+        title="Mot de passe oublié"
+        lead="Saisissez votre adresse e-mail : vous recevrez un lien pour choisir un nouveau mot de passe."
+      />
+      {state?.done ? (
+        <p className="notice notice--ok" role="status">
+          Si un compte existe pour cette adresse, un e-mail vient de partir. Pensez à regarder vos indésirables.
+        </p>
+      ) : (
+        <>
+          <div className="field">
+            <label htmlFor="email">Adresse e-mail</label>
+            <input id="email" name="email" type="email" autoComplete="email" className="input" />
+          </div>
+          <ErrorMessage state={state} />
+          <button type="submit" className="btn btn--primary">
+            {pending ? "Envoi…" : "Recevoir le lien"}
+          </button>
+        </>
+      )}
+      <Link href="/connexion" className="btn btn--link" style={{ alignSelf: "flex-start" }}>
+        Retour à la connexion
+      </Link>
+    </form>
+  );
+}
+
+export function NewPasswordForm() {
+  const [state, action, pending] = useActionState(setNewPassword, undefined);
+  return (
+    <form action={action} style={formStyle}>
+      <Heading
+        eyebrow="Espace interne"
+        title="Choisir un mot de passe"
+        lead="Il vous servira à vous connecter au dashboard de Solavi Group."
+      />
+      <div className="field">
+        <label htmlFor="password">Nouveau mot de passe</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          aria-describedby="password-help"
+          className="input"
+        />
+        <p id="password-help" className="field__help">
+          8 caractères au moins.
+        </p>
+      </div>
+      <ErrorMessage state={state} />
+      <button type="submit" className="btn btn--primary">
+        {pending ? "Enregistrement…" : "Enregistrer et me connecter"}
+      </button>
+    </form>
+  );
+}

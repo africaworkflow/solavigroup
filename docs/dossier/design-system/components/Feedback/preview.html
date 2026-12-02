@@ -1,0 +1,35 @@
+<!-- @dsCard group="Interface" height=420 subtitle="État vide et vérifications indicatives" -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400&family=Geist:wght@300;400;500&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-xl); background: var(--paper); font-family: var(--font-geist); color: var(--ink); }
+  .cap { margin: 0 0 var(--space-sm); color: var(--ink-muted); letter-spacing: 1.2px; text-transform: uppercase; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-bottom: var(--space-xl); }
+  .row:last-child { margin-bottom: 0; }
+  .empty { border: 1px dashed var(--hairline-strong); border-radius: var(--radius-lg); padding: 40px 28px; text-align: center; background: var(--paper-warm); margin-bottom: var(--space-xl); }
+  .empty h2 { margin: 0 0 8px; font-family: var(--font-sora); font-weight: 400; }
+  .empty p { margin: 0 0 20px; color: var(--ink-muted); }
+  .btn { height: 48px; padding: 0 20px; border: 1px solid var(--forest); border-radius: var(--radius-md); background: var(--paper); color: var(--forest); font: 500 15px var(--font-geist); }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
+  li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; }
+  .dot { flex: none; width: 24px; height: 24px; border-radius: var(--radius-full); display: inline-flex; align-items: center; justify-content: center; }
+  .ok { background: var(--sage); }
+  .warn { background: var(--terracotta); }
+</style>
+</head>
+<body>
+  <div class="empty">
+    <h2 class="display-sm">Aucune plaquette ne correspond</h2>
+    <p class="ui-text">Vérifiez l’orthographe de l’adresse ou retirez un filtre.</p>
+    <button class="btn">Effacer les filtres</button>
+  </div>
+  <p class="cap label">Vérifications automatiques</p>
+  <ul>
+    <li><span class="dot ok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222D27" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.500 4.500L19 7"/></svg></span>Aucun montant ne se coupe sur deux lignes.</li>
+    <li><span class="dot warn"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222D27" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v8M12 18v.5"/></svg></span><span><b style="font-weight:500">À revoir.</b> Le titre de couverture dépasse deux lignes. Le PDF reste téléchargeable.</span></li>
+  </ul>
+</body>
+</html>

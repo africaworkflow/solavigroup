@@ -1,49 +1,305 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "../design-system/tokens.css";
+
+/* Polices embarquées (SPEC §6) : jamais chargées depuis Google Fonts. */
+@font-face {
+  font-family: Sora;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/sora-latin-ext-400-normal.woff2) format("woff2");
+  unicode-range: U+0100-02AF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF;
+}
+@font-face {
+  font-family: Sora;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/sora-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Geist;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/fonts/geist-sans-latin-300-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Geist;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/geist-sans-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Geist;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/geist-sans-latin-500-normal.woff2) format("woff2");
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+  color: var(--ink);
+}
+a:hover {
+  color: var(--ink-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* ─── Titres d'écran ─────────────────────────────────────────────────────── */
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.page-title {
+  font-family: var(--font-sora);
+  /* 40px sur grand écran (display-lg), 32px sur téléphone. */
+  font-size: clamp(32px, 6vw, 40px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -1.2px;
+}
+
+.page-lead {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.section-title {
+  font-family: var(--font-sora);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+.small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.nums {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ─── Boutons (composant Button) ─────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--forest);
+  font: 500 15px var(--font-geist);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn--compact {
+  min-height: 44px;
+  padding: 0 18px;
+}
+.btn--primary {
+  background: var(--forest);
+  color: var(--ivory);
+}
+.btn--primary:hover {
+  background: #36433b;
+  color: var(--ivory);
+}
+.btn--secondary {
+  background: var(--paper);
+  color: var(--forest);
+}
+.btn--secondary:hover {
+  background: var(--paper-warm);
+  color: var(--forest);
+}
+.btn--link {
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 44px;
+  text-decoration: underline;
+  color: var(--forest);
+  font-weight: 400;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ─── Champs (composant Field) ───────────────────────────────────────────── */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field label,
+.field__label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.input {
+  height: 48px;
+  width: 100%;
+  padding: 0 14px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  font: 400 16px var(--font-geist);
+  color: var(--ink);
+}
+.field__help {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* ─── Messages (composant Feedback) ──────────────────────────────────────── */
+
+.notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.notice::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: var(--radius-full);
+  background: var(--terracotta);
+}
+.notice--ok::before {
+  background: var(--sage);
+}
+
+.empty {
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--paper-warm);
+  padding: 40px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* ─── Pastille d'état (composant Table) ──────────────────────────────────── */
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pill--ready {
+  background: var(--sage);
+}
+.pill--draft {
+  background: var(--ivory);
+}
+.pill--soon {
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink-muted);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────
+ * Points de rupture communs à tous les écrans :
+ *   800px  le menu latéral devient une barre repliable (shell.module.css) ;
+ *   600px  téléphone : les rangées de boutons s'empilent, pleine largeur.
+ * Les tableaux gardent leur largeur minimale et défilent horizontalement (Table).
+ */
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 600px) {
+  .actions-stack {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .actions-stack > .btn {
+    width: 100%;
+  }
+}
+
+/* Texte réservé aux lecteurs d'écran. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* En-tête d'écran : titre à gauche, action principale à droite ; empilés sur téléphone. */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+@media (max-width: 600px) {
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

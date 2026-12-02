@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Solavi — 1-connexion</title>
+<style>@font-face{font-family:Sora;font-weight:400;src:url(../../assets/fonts/sora-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}@font-face{font-family:Sora;font-weight:400;src:url(../../assets/fonts/sora-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Geist;font-weight:300;src:url(../../assets/fonts/geist-sans-latin-300-normal.woff2) format('woff2')}@font-face{font-family:Geist;font-weight:400;src:url(../../assets/fonts/geist-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Geist;font-weight:500;src:url(../../assets/fonts/geist-sans-latin-500-normal.woff2) format('woff2')}body{margin:0}a{color:#222D27}a:hover{color:#5C6760}input,select{font:400 16px Geist,system-ui,sans-serif;color:#222D27}</style>
+</head>
+<body>
+
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #FFFFFF; font-family: Geist, system-ui, sans-serif; color: #222D27">
+
+  <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; padding: 40px clamp(24px, 6vw, 96px)">
+    <img src="../../assets/marque/solavi-monogram-green.svg" alt="Solavi Group" style="height: 36px; width: 36px; display: block">
+
+    <form style="margin: auto 0; max-width: 400px; width: 100%; padding: 48px 0; display: flex; flex-direction: column; gap: 20px">
+      <div>
+        <p style="margin: 0 0 12px; font-size: 11px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: #5C6760">Espace interne</p>
+        <h1 style="margin: 0 0 10px; font-family: Sora, system-ui, sans-serif; font-size: 40px; font-weight: 400; line-height: 1.08; letter-spacing: -1.2px">Bienvenue chez Solavi Group</h1>
+        <p style="margin: 0; font-size: 17px; font-weight: 300; line-height: 1.55; color: #5C6760">Connectez-vous pour accéder aux outils de l’entreprise.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="email" style="font-size: 14px; font-weight: 500">Adresse e-mail</label>
+        <input id="email" type="email" autocomplete="email" placeholder="prenom.nom@solavigroup.com" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; font: 400 16px Geist, system-ui, sans-serif; color: #222D27; background: #FFFFFF">
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <label for="mdp" style="font-size: 14px; font-weight: 500">Mot de passe</label>
+          <a href="#oubli" style="font-size: 14px">Mot de passe oublié ?</a>
+        </div>
+        <input id="mdp" type="password" autocomplete="current-password" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; font: 400 16px Geist, system-ui, sans-serif; color: #222D27; background: #FFFFFF">
+      </div>
+
+      <button type="submit" style="height: 48px; border: 0; border-radius: 8px; background: #222D27; color: #F7E5D9; font: 500 16px Geist, system-ui, sans-serif; cursor: pointer">Se connecter</button>
+
+      <p style="margin: 0; padding-top: 16px; border-top: 1px solid #E6E0DA; font-size: 14px; line-height: 1.55; color: #5C6760">Pas encore de compte ? Les accès sont créés par un administrateur de Solavi Group.</p>
+    </form>
+
+    <p style="margin: 0; font-size: 12px; color: #5C6760">Solavi Group · Usage interne</p>
+  </div>
+
+  <div style="flex: 1 1 480px; min-width: 0; min-height: 320px; position: relative; background: #FBF7F4">
+    <img src="../../assets/images/connexion-hall.jpg" alt="Vue d’ambiance d’une résidence Solavi" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center">
+  </div>
+
+</div>
+</body>
+</html>

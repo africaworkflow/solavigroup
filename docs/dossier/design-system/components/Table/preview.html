@@ -1,0 +1,37 @@
+<!-- @dsCard group="Interface" height=380 subtitle="Liste de plaquettes ou de membres, avec pastille d’état" -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400&family=Geist:wght@300;400;500&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-xl); background: var(--paper); font-family: var(--font-geist); color: var(--ink); }
+  .cap { margin: 0 0 var(--space-sm); color: var(--ink-muted); letter-spacing: 1.2px; text-transform: uppercase; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-bottom: var(--space-xl); }
+  .row:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; border-top: 1px solid var(--terracotta); }
+  th { text-align: left; padding: 14px 16px 14px 0; font-size: 11px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1px solid var(--hairline-strong); }
+  td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--hairline); vertical-align: middle; }
+  th:last-child, td:last-child { text-align: right; padding-right: 0; }
+  .main { margin: 0; font-weight: 500; }
+  .sub { margin: 2px 0 0; font-size: 13px; color: var(--ink-muted); }
+  .pill { display: inline-block; padding: 4px 10px; border-radius: var(--radius-full); font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .pill.ready { background: var(--sage); }
+  .pill.draft { background: var(--ivory); }
+  .pill.soon { border: 1px solid var(--hairline-strong); color: var(--ink-muted); }
+  .date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  a { color: var(--forest); font-weight: 500; }
+  .pills { display: flex; gap: var(--space-sm); margin-top: var(--space-lg); align-items: center; }
+</style>
+</head>
+<body>
+  <table>
+    <thead><tr><th scope="col">Plaquette</th><th scope="col">Gabarit</th><th scope="col">Créée par</th><th scope="col">Date</th><th scope="col">État</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><p class="main">Avenue Bourguiba</p><p class="sub">Dakar · 502 m²</p></td><td>Propriétaire</td><td>[Prénom Nom]</td><td class="date">2 déc. 2026</td><td><span class="pill ready">PDF prêt</span></td><td><a href="#">Télécharger</a></td></tr>
+      <tr><td><p class="main">[Adresse du terrain]</p><p class="sub">[Ville · surface]</p></td><td>Propriétaire</td><td>[Prénom Nom]</td><td class="date">[Date]</td><td><span class="pill draft">Brouillon</span></td><td><a href="#">Reprendre</a></td></tr>
+    </tbody>
+  </table>
+  <div class="pills"><span class="cap label" style="margin:0">Pastilles</span><span class="pill ready">PDF prêt</span><span class="pill draft">Brouillon</span><span class="pill soon">En préparation</span></div>
+</body>
+</html>

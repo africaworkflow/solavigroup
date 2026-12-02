@@ -1,0 +1,51 @@
+<!-- @dsCard group="Interface" height=420 subtitle="Libellé au-dessus, unité dans le champ, aide en dessous" -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400&family=Geist:wght@300;400;500&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-xl); background: var(--paper); font-family: var(--font-geist); color: var(--ink); }
+  .cap { margin: 0 0 var(--space-sm); color: var(--ink-muted); letter-spacing: 1.2px; text-transform: uppercase; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-bottom: var(--space-xl); }
+  .row:last-child { margin-bottom: 0; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); max-width: 720px; }
+  .f { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; }
+  .f.wide { grid-column: 1 / -1; }
+  .f label, .f .lab { font-size: 14px; font-weight: 500; }
+  .in { height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--field-border); border-radius: var(--radius-md); background: var(--paper); font: 400 16px var(--font-geist); color: var(--ink); width: 100%; }
+  .in:focus, .unit:focus-within { outline: 2px solid var(--forest); outline-offset: 1px; }
+  .unit { display: flex; align-items: center; gap: var(--space-xs); height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--field-border); border-radius: var(--radius-md); }
+  .unit input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 400 16px var(--font-geist); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .unit span { color: var(--ink-muted); }
+  .help { margin: 0; color: var(--ink-muted); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .count { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="f wide">
+      <label for="a">Adresse</label>
+      <input class="in" id="a" value="Avenue Bourguiba">
+    </div>
+    <div class="f">
+      <label for="m">Montant proposé</label>
+      <div class="unit"><input id="m" inputmode="numeric" value="50 000 000"><span>FCFA</span></div>
+      <p class="help ui-small">S’écrira « 50 millions » sur la plaquette, pour ne jamais se couper.</p>
+    </div>
+    <div class="f">
+      <label for="s">Surface</label>
+      <div class="unit"><input id="s" inputmode="numeric" value="502"><span>m²</span></div>
+    </div>
+    <div class="f">
+      <label for="p">Position</label>
+      <select class="in" id="p"><option>En angle</option><option>En façade</option><option>En retrait</option></select>
+    </div>
+    <div class="f">
+      <div class="head"><label for="t">Titre de couverture</label><span class="count ui-small">37 / 45 caractères</span></div>
+      <input class="in" id="t" value="Une nouvelle adresse avenue Bourguiba">
+    </div>
+  </div>
+</body>
+</html>

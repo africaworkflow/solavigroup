@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Solavi — 5-etape-2-terrain-proposition</title>
+<style>@font-face{font-family:Sora;font-weight:400;src:url(../../assets/fonts/sora-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}@font-face{font-family:Sora;font-weight:400;src:url(../../assets/fonts/sora-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Geist;font-weight:300;src:url(../../assets/fonts/geist-sans-latin-300-normal.woff2) format('woff2')}@font-face{font-family:Geist;font-weight:400;src:url(../../assets/fonts/geist-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Geist;font-weight:500;src:url(../../assets/fonts/geist-sans-latin-500-normal.woff2) format('woff2')}body{margin:0}a{color:#222D27}a:hover{color:#5C6760}input,select{font:400 16px Geist,system-ui,sans-serif;color:#222D27}</style>
+</head>
+<body>
+
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; background: #FFFFFF; font-family: Geist, system-ui, sans-serif; color: #222D27">
+
+  <nav aria-label="Navigation principale" style="flex: 1 1 232px; max-width: 100%; box-sizing: border-box; background: #FBF7F4; border-right: 1px solid #E6E0DA; padding: 28px 20px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 0 8px">
+      <img src="../../assets/marque/solavi-monogram-green.svg" alt="" style="height: 30px; width: 30px; display: block">
+      <span style="font-family: Sora, system-ui, sans-serif; font-size: 17px; letter-spacing: -0.3px">Solavi Group</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="2-accueil.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #FBF7F4; text-decoration: none; font-size: 15px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+        Accueil
+      </a>
+      <a href="3-plaquettes-liste.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E6E0DA; text-decoration: none; font-size: 15px; font-weight: 500">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg>
+        Plaquettes
+      </a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <p style="margin: 0 0 4px; padding: 0 12px; font-size: 11px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: #5C6760">Administration</p>
+      <a href="8-equipe-acces.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 15px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500"/><path d="M16 5a3.500 3.500 0 010 7M18.500 14.800c1.700.8 2.700 2.500 3 5.200"/></svg>
+        Équipe et accès
+      </a>
+    </div>
+
+    <div style="margin-top: auto; padding: 16px 12px 0; border-top: 1px solid #E6E0DA">
+      <p style="margin: 0; font-size: 15px; font-weight: 500">[Prénom Nom]</p>
+      <p style="margin: 2px 0 0; font-size: 13px; color: #5C6760">Administrateur</p>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 56px) 64px">
+    <div style="max-width: 1120px">
+
+      <p style="margin: 0 0 10px; font-size: 13px; color: #5C6760"><a href="3-plaquettes-liste.html" style="color: #5C6760">Plaquettes</a> &nbsp;/&nbsp; Nouvelle plaquette</p>
+      <h1 style="margin: 0 0 28px; font-family: Sora, system-ui, sans-serif; font-size: 34px; font-weight: 400; line-height: 1.1; letter-spacing: -1px">Nouvelle plaquette propriétaire</h1>
+
+      <ol style="list-style: none; margin: 0 0 36px; padding: 0 0 20px; border-bottom: 1px solid #E6E0DA; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px">
+        <li style="display: flex; align-items: center; gap: 10px; color: #5C6760"><span style="width: 26px; height: 26px; border-radius: 9999px; background: #A4B1A2; color: #222D27; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500">1</span>Gabarit</li>
+        <li aria-current="step" style="display: flex; align-items: center; gap: 10px; font-weight: 500"><span style="width: 26px; height: 26px; border-radius: 9999px; background: #222D27; color: #F7E5D9; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">2</span>Terrain et proposition</li>
+        <li style="display: flex; align-items: center; gap: 10px; color: #5C6760"><span style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 9999px; border: 1px solid #8A938D; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">3</span>Visuel</li>
+        <li style="display: flex; align-items: center; gap: 10px; color: #5C6760"><span style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 9999px; border: 1px solid #8A938D; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">4</span>Aperçu et PDF</li>
+      </ol>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+
+        <form style="flex: 3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+
+          <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px">
+            <legend style="padding: 0; margin-bottom: 18px; font-family: Sora, system-ui, sans-serif; font-size: 22px; letter-spacing: -0.4px">Le terrain</legend>
+
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <label for="adresse" style="font-size: 14px; font-weight: 500">Adresse</label>
+              <input id="adresse" type="text" value="Avenue Bourguiba" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF">
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 18px">
+              <div style="flex: 2 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <label for="commune" style="font-size: 14px; font-weight: 500">Commune</label>
+                <input id="commune" type="text" value="Fann – Amitié – Point E" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%">
+              </div>
+              <div style="flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <label for="ville" style="font-size: 14px; font-weight: 500">Ville</label>
+                <input id="ville" type="text" value="Dakar" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%">
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 18px">
+              <div style="flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <label for="surface" style="font-size: 14px; font-weight: 500">Surface</label>
+                <div style="display: flex; align-items: center; height: 48px; box-sizing: border-box; border: 1px solid #8A938D; border-radius: 8px; padding: 0 14px; gap: 8px">
+                  <input id="surface" type="text" inputmode="numeric" value="502" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums">
+                  <span style="color: #5C6760">m²</span>
+                </div>
+              </div>
+              <div style="flex: 2 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <label for="ref" style="font-size: 14px; font-weight: 500">Référence foncière</label>
+                <input id="ref" type="text" value="TF 6794/GR" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%">
+              </div>
+              <div style="flex: 1 1 100px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <label for="lot" style="font-size: 14px; font-weight: 500">Lot</label>
+                <input id="lot" type="text" value="A" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%">
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 18px">
+              <div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <label for="position" style="font-size: 14px; font-weight: 500">Position</label>
+                <select id="position" style="height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%"><option>En angle</option><option>En façade</option><option>En retrait</option></select>
+              </div>
+              <div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <label for="gabarit" style="font-size: 14px; font-weight: 500">Gabarit envisagé</label>
+                <input id="gabarit" type="text" value="R+9" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%">
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <label for="posd" style="font-size: 14px; font-weight: 500">Précision de position</label>
+              <input id="posd" type="text" value="sur l’avenue Bourguiba" aria-describedby="posd-aide" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%">
+              <p id="posd-aide" style="margin: 0; font-size: 14px; line-height: 1.5; color: #5C6760">S’affiche sous « En angle », page 2.</p>
+            </div>
+          </fieldset>
+
+          <fieldset style="border: 0; margin: 0; padding: 28px 0 0; border-top: 1px solid #B67E69; display: flex; flex-direction: column; gap: 18px">
+            <legend style="padding: 0; float: left; width: 100%; margin-bottom: 18px; font-family: Sora, system-ui, sans-serif; font-size: 22px; letter-spacing: -0.4px">La proposition</legend>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; clear: both">
+              <label for="montant" style="font-size: 14px; font-weight: 500">Montant proposé</label>
+              <div style="display: flex; align-items: center; height: 48px; box-sizing: border-box; border: 1px solid #8A938D; border-radius: 8px; padding: 0 14px; gap: 8px">
+                <input id="montant" type="text" inputmode="numeric" value="50 000 000" aria-describedby="montant-aide" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums">
+                <span style="color: #5C6760">FCFA</span>
+              </div>
+              <p id="montant-aide" style="margin: 0; font-size: 14px; line-height: 1.5; color: #5C6760">S’écrira « 50 millions » sur la plaquette, pour ne jamais se couper.</p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 18px">
+              <div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <label for="quote" style="font-size: 14px; font-weight: 500">Quote-part</label>
+                <div style="display: flex; align-items: center; height: 48px; box-sizing: border-box; border: 1px solid #8A938D; border-radius: 8px; padding: 0 14px; gap: 8px">
+                  <input id="quote" type="text" inputmode="numeric" value="30" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums">
+                  <span style="color: #5C6760">%</span>
+                </div>
+              </div>
+              <div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+                <label for="parking" style="font-size: 14px; font-weight: 500">Places de parking</label>
+                <input id="parking" type="text" inputmode="numeric" value="5" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%; font-variant-numeric: tabular-nums">
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; justify-content: space-between; align-items: baseline">
+                <label for="titre" style="font-size: 14px; font-weight: 500">Titre de couverture</label>
+                <span style="font-size: 13px; color: #5C6760; font-variant-numeric: tabular-nums">37 / 45 caractères</span>
+              </div>
+              <input id="titre" type="text" value="Une nouvelle adresse avenue Bourguiba" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF">
+            </div>
+          </fieldset>
+
+          <details open style="border-top: 1px solid #B67E69; padding-top: 28px">
+            <summary style="cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; list-style: none">
+              <span style="font-family: Sora, system-ui, sans-serif; font-size: 22px; letter-spacing: -0.4px">Le programme</span>
+              <span style="font-size: 14px; color: #5C6760">Prérempli · page 3 de la plaquette</span>
+            </summary>
+            <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 18px">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <span style="font-size: 14px; font-weight: 500">Typologies</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+                  <input aria-label="Nom de la typologie" type="text" value="F2" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%; flex: 0 0 72px; width: 72px">
+                  <div style="flex: 1 1 130px; min-width: 0; display: flex; align-items: center; gap: 8px; height: 48px; box-sizing: border-box; border: 1px solid #8A938D; border-radius: 8px; padding: 0 14px"><input aria-label="Surface minimale" inputmode="numeric" value="50" style="width: 44px; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums"><span style="color: #5C6760">à</span><input aria-label="Surface maximale" inputmode="numeric" value="65" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums"><span style="color: #5C6760">m²</span></div>
+                  <input aria-label="Composition" type="text" value="1 chambre et séjour" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%; flex: 2 1 120px; min-width: 0; width: auto">
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+                  <input aria-label="Nom de la typologie" type="text" value="F3" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%; flex: 0 0 72px; width: 72px">
+                  <div style="flex: 1 1 130px; min-width: 0; display: flex; align-items: center; gap: 8px; height: 48px; box-sizing: border-box; border: 1px solid #8A938D; border-radius: 8px; padding: 0 14px"><input aria-label="Surface minimale" inputmode="numeric" value="75" style="width: 44px; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums"><span style="color: #5C6760">à</span><input aria-label="Surface maximale" inputmode="numeric" value="95" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums"><span style="color: #5C6760">m²</span></div>
+                  <input aria-label="Composition" type="text" value="2 chambres et séjour" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%; flex: 2 1 120px; min-width: 0; width: auto">
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+                  <input aria-label="Nom de la typologie" type="text" value="F4" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%; flex: 0 0 72px; width: 72px">
+                  <div style="flex: 1 1 130px; min-width: 0; display: flex; align-items: center; gap: 8px; height: 48px; box-sizing: border-box; border: 1px solid #8A938D; border-radius: 8px; padding: 0 14px"><input aria-label="Surface minimale" inputmode="numeric" value="105" style="width: 44px; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums"><span style="color: #5C6760">à</span><input aria-label="Surface maximale" inputmode="numeric" value="130" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums"><span style="color: #5C6760">m²</span></div>
+                  <input aria-label="Composition" type="text" value="3 chambres et séjour" style="height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A938D; border-radius: 8px; background: #FFFFFF; width: 100%; flex: 2 1 120px; min-width: 0; width: auto">
+                </div>
+                <button type="button" style="align-self: flex-start; background: none; border: 0; padding: 0; min-height: 44px; font: 500 15px Geist, system-ui, sans-serif; color: #222D27; text-decoration: underline; cursor: pointer">Ajouter une typologie</button>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; border: 1px solid #CFC6BD; border-radius: 8px; padding: 14px 18px">
+                <span style="font-size: 15px"><span style="font-weight: 500">Niveaux et équipements</span><span style="display: block; margin-top: 2px; font-size: 14px; color: #5C6760">6 lignes : sous-sol, rez-de-chaussée, étages 1 à 9, toiture, services, climat</span></span>
+                <button type="button" style="background: none; border: 0; padding: 0; min-height: 44px; font: 500 15px Geist, system-ui, sans-serif; color: #222D27; text-decoration: underline; cursor: pointer">Modifier les textes</button>
+              </div>
+            </div>
+          </details>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 24px; border-top: 1px solid #E6E0DA">
+            <a href="4-etape-1-gabarit.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 6px; font-size: 15px; font-weight: 500">Retour</a>
+            <span style="flex: 1"></span>
+            <button type="button" style="height: 48px; padding: 0 20px; border: 1px solid #222D27; border-radius: 8px; background: #FFFFFF; color: #222D27; font: 500 15px Geist, system-ui, sans-serif; cursor: pointer">Enregistrer le brouillon</button>
+            <a href="6-etape-3-visuel.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: #222D27; color: #F7E5D9; font: 500 15px Geist, system-ui, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap">Continuer vers le visuel</a>
+          </div>
+        </form>
+
+        <aside aria-label="Aperçu de la plaquette" style="flex: 2 1 300px; min-width: 0; background: #FBF7F4; border-radius: 12px; padding: 24px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px">
+            <p style="margin: 0; font-size: 11px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: #5C6760">Aperçu en direct</p>
+            <p style="margin: 0; font-size: 13px; color: #5C6760; font-variant-numeric: tabular-nums">Page 2 sur 4</p>
+          </div>
+          <img src="../../assets/images/plaquette-page-2.jpg" alt="Aperçu de la page 2 de la plaquette : la proposition" style="display: block; width: 100%; height: auto; border: 1px solid #E6E0DA; background: #FFFFFF">
+          <div style="display: flex; gap: 10px; margin-top: 14px">
+            <img src="../../assets/images/plaquette-page-1.jpg" alt="Page 1" style="width: 54px; height: auto; border: 1px solid #E6E0DA; display: block">
+            <img src="../../assets/images/plaquette-page-2.jpg" alt="Page 2, affichée" style="width: 54px; height: auto; border: 2px solid #222D27; display: block">
+          </div>
+          <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #5C6760">L’aperçu se met à jour à chaque champ modifié. Le visuel se choisit à l’étape suivante.</p>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+</div>
+</body>
+</html>

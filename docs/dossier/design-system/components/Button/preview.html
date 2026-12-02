@@ -1,0 +1,37 @@
+<!-- @dsCard group="Interface" height=300 subtitle="Trois niveaux : primaire, secondaire, lien" -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400&family=Geist:wght@300;400;500&display=swap">
+<style>
+  body { margin: 0; padding: var(--space-xl); background: var(--paper); font-family: var(--font-geist); color: var(--ink); }
+  .cap { margin: 0 0 var(--space-sm); color: var(--ink-muted); letter-spacing: 1.2px; text-transform: uppercase; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; margin-bottom: var(--space-xl); }
+  .row:last-child { margin-bottom: 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); height: 48px; padding: 0 22px; border-radius: var(--radius-md); font: 500 15px var(--font-geist); cursor: pointer; white-space: nowrap; text-decoration: none; box-sizing: border-box; }
+  .btn.primary { background: var(--forest); color: var(--ivory); border: 0; }
+  .btn.primary:hover { background: #33423a; }
+  .btn.secondary { background: var(--paper); color: var(--forest); border: 1px solid var(--forest); }
+  .btn.secondary:hover { background: var(--paper-warm); }
+  .btn.compact { height: 44px; padding: 0 18px; }
+  .btn[disabled] { opacity: .45; cursor: default; }
+  .btn:focus-visible, .link:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+  .link { background: none; border: 0; padding: 0; min-height: 44px; font: 500 15px var(--font-geist); color: var(--forest); text-decoration: underline; cursor: pointer; }
+</style>
+</head>
+<body>
+  <p class="cap label">Un seul bouton primaire par écran</p>
+  <div class="row">
+    <button class="btn primary">Continuer vers le visuel</button>
+    <button class="btn secondary">Enregistrer le brouillon</button>
+    <button class="link">Corriger le tracé</button>
+  </div>
+  <p class="cap label">Avec icône, compact, désactivé</p>
+  <div class="row">
+    <button class="btn primary compact"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nouvelle plaquette</button>
+    <button class="btn primary"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Télécharger le PDF</button>
+    <button class="btn secondary compact" disabled>Suivantes</button>
+  </div>
+</body>
+</html>

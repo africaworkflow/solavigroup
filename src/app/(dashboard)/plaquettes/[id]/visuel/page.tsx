@@ -1,0 +1,34 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { requireUser } from "@/lib/auth";
+import { Stepper } from "@/sections/plaquettes/components/stepper";
+import { VisualForm } from "@/sections/plaquettes/components/visual-form";
+import styles from "@/sections/plaquettes/components/plaquettes.module.css";
+import { getBrochure } from "@/sections/plaquettes/server/brochures";
+
+export const metadata = { title: "Visuel · Plaquette" };
+
+/** Écran 6 : la couverture puis le bandeau de la page 2. */
+export default async function VisuelPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireUser();
+  const { id } = await params;
+  const brochure = await getBrochure(id);
+  if (!brochure) notFound();
+
+  return (
+    <div style={{ maxWidth: 1120 }}>
+      <p className={styles.crumb}>
+        <Link href="/plaquettes">Plaquettes</Link>&nbsp;&nbsp;/&nbsp;&nbsp;{brochure.data.address || "Nouvelle plaquette"}
+      </p>
+      <h1 className={styles.title}>Visuel</h1>
+      <Stepper current="visuel" brochureId={id} />
+      <VisualForm
+        brochureId={id}
+        initialData={brochure.data}
+        initialCover={brochure.coverFileId}
+        initialPage2={brochure.page2FileId}
+        initialPage2Kind={brochure.page2Kind}
+      />
+    </div>
+  );
+}

@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dashboard Solavi Group
 
-## Getting Started
+Outil interne de Solavi Group : chaque tâche automatisée de l'entreprise y devient une section.
+Le cahier des charges complet est dans [`docs/dossier/`](docs/dossier/) (`SPEC.md`, maquettes, design system).
 
-First, run the development server:
+Pile : Next.js 16 (TypeScript) · Supabase (PostgreSQL, authentification, stockage privé).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Avancement (SPEC §10)
+
+| Lot | Contenu | État |
+| --- | --- | --- |
+| 1 | Socle : connexion, session, rôles, menu, accueil | Fait, vérifié avec Supabase (2 déc. 2026) |
+| 2 | Gabarit HTML de la plaquette et rendu PDF | Fait : identique à la maquette, 16/16 contrôles (2 déc. 2026) |
+| 3 | Saisie (étapes 1-2), brouillons, liste | Fait : aperçu en direct, enregistrement automatique, recherche et filtres (2 déc. 2026) |
+| 4 | Visuels importés, aperçu final, vérifications | Fait : import, PDF enregistré « PDF prêt », vignette, remplacement (2 déc. 2026) |
+| 5 | Génération d'illustrations | À faire |
+| 6 | Plan de situation | À faire |
+| 7 | Équipe et accès (invitations) | Fait : invitation par lien, rôles, retrait et rétablissement d'accès (2 déc. 2026) |
+
+## Démarrer
+
+1. Créer un projet sur [supabase.com](https://supabase.com).
+2. Dans **SQL Editor**, exécuter dans l'ordre les fichiers de `supabase/migrations/` (`0001_socle.sql`, `0002_plaquettes.sql`…).
+3. Copier `.env.example` en `.env.local` et le remplir (Project Settings → API Keys : clé publishable et clé secrète).
+4. Dans **Authentication → URL Configuration**, mettre l'adresse du site (`http://localhost:3000` en local).
+5. Installer et créer le premier administrateur :
+
+   ```
+   npm install
+   npm run create-admin -- prenom.nom@solavigroup.com Prénom Nom
+   ```
+
+6. Lancer : `npm run dev`, puis ouvrir http://localhost:3000.
+
+Pour les e-mails « Mot de passe oublié », le modèle d'e-mail *Reset password* de Supabase doit pointer vers
+`{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/nouveau-mot-de-passe`.
+
+## Structure
+
+```
+src/
+  app/
+    (auth)/            écran 1 : connexion, mot de passe oublié, nouveau mot de passe
+    (dashboard)/       coque (menu latéral) + accueil (écran 2)
+      plaquettes/      routes de la section Plaquettes
+      equipe/          écran 8, réservé aux administrateurs (contrôle serveur)
+    auth/confirm/      cible des liens envoyés par e-mail
+  sections/            une section = un dossier + une ligne dans sections/index.ts
+  design-system/       tokens.json (source) → tokens.css (généré : npm run tokens)
+  lib/                 authentification, clients Supabase
+  proxy.ts             session et redirection vers la connexion
+supabase/migrations/   schéma SQL
+docs/dossier/          dossier de développement d'origine
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Ajouter une section
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Créer `src/sections/<nom>/section.ts` (libellé, icône, carte d'accueil).
+2. L'ajouter à `SECTIONS` dans `src/sections/index.ts` : elle apparaît dans le menu et sur l'accueil.
+3. Créer ses routes dans `src/app/(dashboard)/<nom>/` et ses tables dans une nouvelle migration.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Le socle ne change pas.
 
-## Learn More
+## Équipe et accès (lot 7)
 
-To learn more about Next.js, take a look at the following resources:
+- Réservé aux administrateurs (contrôle serveur, puis règles RLS en base).
+- **Invitation** : crée le compte (« Invitation envoyée ») et produit un lien personnel pour choisir son
+  mot de passe, à copier ou à envoyer depuis sa messagerie (« Envoyer par e-mail »). L'envoi automatique
+  attend l'adresse d'expédition de Solavi Group (point ouvert de la SPEC) : il faudra alors configurer un
+  SMTP dans Supabase (Authentication → Emails) et utiliser `inviteUserByEmail`.
+- **Retirer l'accès** : statut « Accès retiré » et compte bloqué côté authentification ; ses plaquettes
+  restent avec son nom. « Rétablir l'accès » le débloque.
+- **Garde-fou** : il reste toujours un administrateur actif (déclencheur SQL) ; c'est la seule action refusée.
+- Durée de validité des liens : Supabase → Authentication → Emails → *Email OTP Expiration*.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Plaquette et PDF (lot 2)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Gabarit : `src/sections/plaquettes/templates/owner/` — `schema.ts` (données, version du gabarit),
+  `format.ts` (règles d'écriture : « 50 millions », « 502 m² », « + 30 % »…), `render.ts` (le HTML des
+  4 pages, le même pour l'aperçu et le PDF), `fixtures.ts` (Bourguiba et jeu d'essai).
+- PDF : `src/sections/plaquettes/pdf/` — Chromium via Playwright, sans réseau (polices et images servies
+  depuis `public/`), puis les contrôles : 4 pages, polices Sora/Geist seules, accents et « m² » présents,
+  plus les mesures de la SPEC §8 (montants, titre, débordement, mention, visuels).
+- Dans le dashboard : **Plaquettes → plaquettes de test** (`/plaquettes/essai`).
+- En ligne de commande :
 
-## Deploy on Vercel
+  ```
+  npm run pdf:essai   # PDF et contrôles des deux jeux, dans out/plaquettes/
+  npm test            # règles d'écriture
+  ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Installation de Chromium (une fois par machine ou dans le conteneur) : `npx playwright install chromium`.
+- PDF d'une plaquette : produit à l'étape 4 (ou au téléchargement) et enregistré avec sa vignette.
+  Une empreinte des données (`pdf_hash`) évite de le refaire tant que rien n'a changé ; une modification
+  produit un nouveau PDF qui remplace l'ancien. Deux demandes simultanées partagent le même rendu.
+- Images importées : réduites dans le navigateur avant l'envoi, puis à 1600 px de large en JPEG côté
+  serveur ; stockage privé, affichage par lien signé (`/plaquettes/fichiers/{id}`).
+- Limite connue : avec 4 typologies, « 105 à 130 m² » ne tient pas dans sa carte ; la vérification le signale.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Responsive et application installable (PWA)
+
+Toute la plateforme, de la connexion à l'usage, doit fonctionner sur téléphone, tablette et ordinateur.
+
+- **Points de rupture** : sous 800px, le menu latéral devient une barre avec un bouton « Menu » ;
+  sous 600px, les rangées de boutons s'empilent (classe `actions-stack`). Les tableaux gardent
+  leur largeur minimale et défilent (classe `table-scroll`).
+- **Zones sûres** des téléphones (encoche, barre du bas) respectées via `env(safe-area-inset-*)`.
+- **Cibles tactiles** de 44px au moins, champs en 16px (pas de zoom automatique sur iPhone).
+- **Installation** : manifeste `src/app/manifest.ts`, icônes `public/icons/` (régénérées par `npm run icons`).
+- **Service worker** `public/sw.js`, actif en production seulement : met en cache le code, les polices
+  et les logos ; ne garde **aucune page privée** sur l'appareil ; affiche `/hors-ligne` sans réseau.
+  Changer `VERSION` dans `sw.js` pour forcer la mise à jour du cache.
+- L'installation demande HTTPS en production (localhost est accepté pour les essais).
+
+À chaque nouvel écran : vérifier en 375px, 768px et 1280px.
+
+## Règles qui priment
+
+- Le système signale, il n'empêche jamais. Seule exception : on ne peut pas retirer le dernier administrateur (garanti en base par un déclencheur).
+- Couleurs, polices et mesures viennent des jetons (`var(--forest)`…), jamais de valeurs en dur.
+- Les polices Sora et Geist sont embarquées (`src/app/fonts/`), jamais chargées depuis Google Fonts.

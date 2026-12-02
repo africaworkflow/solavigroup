@@ -1,0 +1,203 @@
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-start;
+}
+.members {
+  flex: 3 1 520px;
+  min-width: 0;
+}
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.count {
+  font-size: 14px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-top: 1px solid var(--terracotta);
+}
+.table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.table th {
+  text-align: left;
+  padding: 14px 16px 14px 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+.table td {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+.table th:last-child,
+.table td:last-child {
+  text-align: right;
+  padding-right: 0;
+}
+.name {
+  font-weight: 500;
+}
+.self {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+.email {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+.roleSelect {
+  height: 40px;
+  width: auto;
+  padding: 0 10px;
+  font-size: 15px;
+}
+.status {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.actions {
+  white-space: nowrap;
+}
+.confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.removed .name,
+.removed .status {
+  color: var(--ink-muted);
+}
+.detailRow td {
+  text-align: left !important;
+  padding-top: 0;
+}
+
+.spend {
+  margin-top: 48px;
+}
+.figures {
+  border-top: 1px solid var(--terracotta);
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+}
+.figure {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+.figureLabel {
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.figureValue {
+  font-family: var(--font-sora);
+  font-size: 26px;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.spendNote {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.inviteBox {
+  flex: 2 1 300px;
+  min-width: 0;
+  background: var(--paper-warm);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.inviteForm {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.roles {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.role {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  min-height: 44px;
+}
+.role input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--forest);
+  flex: none;
+}
+.roleTitle {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+.roleText {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.linkPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  text-align: left;
+  white-space: normal;
+}
+.linkInput {
+  font-size: 13px;
+  font-family: var(--font-geist);
+  color: var(--ink-muted);
+}
+.linkActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}

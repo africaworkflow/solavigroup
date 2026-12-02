@@ -1,0 +1,69 @@
+<!-- @dsCard height=320 -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400&family=Geist:wght@300;400&display=swap">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  svg { display: block; }
+  .ground { fill: var(--paper); }
+  .slab { fill: var(--forest); }
+  .tint { fill: var(--ivory); }
+  .soft { fill: var(--sage); }
+  .accent { fill: var(--terracotta); }
+  .arc-light { fill: none; stroke: var(--ivory); stroke-width: 2; }
+  .arc-dark { fill: none; stroke: var(--forest); stroke-width: 2; }
+  .name {
+    font-family: var(--font-sora);
+    font-size: 96px;
+    font-weight: 400;
+    letter-spacing: -3.2px;
+    fill: var(--forest);
+  }
+  .tagline-line {
+    font-family: var(--font-geist);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    fill: var(--ink-muted);
+  }
+</style>
+</head>
+<body>
+<!--
+  Blocs : forest 232x256 · ivory 224x120 · sage 104x120 · terracotta 96x120 — environ 36 % de la couverture ; le vert prend le grand pan parce que c'est la couleur que la marque possède, le terracotta reste le plus petit parce qu'il ne sert jamais qu'en touche.
+  Arrangement : un haut pan vertical avec ses satellites, gouttières space-lg (24px), toutes les largeurs multiples de space-xs (8px) — la façon dont les documents se composent, un bandeau de signature et des cartes posées à côté sur le blanc.
+  Motif : rangée « motif littéral → arcs et quarts de rond bâtis sur les rayons », parce que la charte décrit un monogramme fait de courbes élégantes et de lignes géométriques précises, et que l'arc est la seule forme que ce monogramme répète.
+  Échelles : rayons d'arc 48, 96, 144 et 192 (multiples de space-xl 32px et space-lg 24px), rx = radius-md (8px) sur les cartes et radius-none sur le pan ; rien à gauche de x=480.
+-->
+<svg viewBox="0 0 960 320" width="960" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Solavi Group">
+  <defs>
+    <clipPath id="slabClip"><rect x="480" y="32" width="232" height="256"/></clipPath>
+    <clipPath id="tintClip"><rect x="736" y="32" width="224" height="120" rx="8"/></clipPath>
+  </defs>
+
+  <rect class="ground" x="0" y="0" width="960" height="320"/>
+
+  <rect class="slab" x="480" y="32" width="232" height="256"/>
+  <rect class="tint" x="736" y="32" width="224" height="120" rx="8"/>
+  <rect class="soft" x="736" y="168" width="104" height="120" rx="8"/>
+  <rect class="accent" x="864" y="168" width="96" height="120" rx="8"/>
+
+  <g clip-path="url(#slabClip)">
+    <circle class="arc-light" cx="480" cy="288" r="48"/>
+    <circle class="arc-light" cx="480" cy="288" r="96"/>
+    <circle class="arc-light" cx="480" cy="288" r="144"/>
+    <circle class="arc-light" cx="480" cy="288" r="192"/>
+  </g>
+  <g clip-path="url(#tintClip)">
+    <circle class="arc-dark" cx="960" cy="32" r="96"/>
+    <circle class="arc-dark" cx="960" cy="32" r="144"/>
+  </g>
+
+  <text class="name" x="64" y="150">Solavi</text>
+  <text class="name" x="64" y="241">Group</text>
+  <text class="tagline-line" x="64" y="280">Une page blanche, le vert en signature.</text>
+</svg>
+</body>
+</html>
