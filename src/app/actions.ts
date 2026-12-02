@@ -11,7 +11,7 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   if (!email || !password) {
     return { error: "Saisissez votre adresse e-mail et votre mot de passe." };
   }
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_PUBLISHABLE_KEY) {
     return { error: "Le dashboard n’est pas encore relié à Supabase : renseignez le fichier .env.local." };
   }
 
@@ -60,7 +60,7 @@ export async function requestPasswordReset(_prev: FormState, formData: FormData)
   if (!email) return { error: "Saisissez votre adresse e-mail." };
 
   const supabase = await createClient();
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const site = process.env.SITE_URL ?? "http://localhost:3000";
   await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${site}/auth/confirm?next=/nouveau-mot-de-passe`,
   });

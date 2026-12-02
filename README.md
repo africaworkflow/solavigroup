@@ -22,7 +22,7 @@ Pile : Next.js 16 (TypeScript) · Supabase (PostgreSQL, authentification, stocka
 1. Créer un projet sur [supabase.com](https://supabase.com).
 2. Dans **SQL Editor**, exécuter dans l'ordre les fichiers de `supabase/migrations/` (`0001_socle.sql`, `0002_plaquettes.sql`…).
 3. Copier `.env.example` en `.env.local` et le remplir (Project Settings → API Keys : clé publishable et clé secrète).
-4. Dans **Authentication → URL Configuration**, mettre l'adresse du site (`http://localhost:3000` en local).
+4. Dans **Authentication → URL Configuration**, mettre l’adresse du site (`http://localhost:3000` en local).
 5. Installer et créer le premier administrateur :
 
    ```
@@ -34,6 +34,29 @@ Pile : Next.js 16 (TypeScript) · Supabase (PostgreSQL, authentification, stocka
 
 Pour les e-mails « Mot de passe oublié », le modèle d'e-mail *Reset password* de Supabase doit pointer vers
 `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/nouveau-mot-de-passe`.
+
+## Mise en production (Railway + domaine IONOS)
+
+Le PDF est fabriqué par Chromium : il faut un conteneur qui tourne en continu (SPEC §9). Le `Dockerfile`
+part de l'image officielle Playwright (Chromium de la même version que la dépendance `playwright`) ;
+`railway.json` le désigne et surveille `/hors-ligne`. Chaque push sur `master` redéploie.
+
+1. **Railway** → *New Project* → *Deploy from GitHub repo* → `africaworkflow/solavigroup`.
+2. **Variables** du service (*Variables*), les mêmes que `.env.local` :
+   `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`,
+   et `SITE_URL=https://dashboard.solavigroup.com` (l'adresse publique définitive).
+3. **Domaine** : *Settings → Networking → Custom Domain* → `dashboard.solavigroup.com`, port 3000.
+   Railway affiche un enregistrement **CNAME** (et parfois un **TXT** de vérification).
+4. **IONOS** → *Domaines & SSL* → le domaine → *DNS* → ajouter le CNAME `dashboard` → cible donnée par
+   Railway (et le TXT s'il est demandé). Propagation : de quelques minutes à quelques heures ;
+   Railway fournit ensuite le certificat HTTPS.
+5. **Supabase** → *Authentication → URL Configuration* :
+   *Site URL* = `https://dashboard.solavigroup.com` ; *Redirect URLs* : ajouter
+   `https://dashboard.solavigroup.com/**` (garder `http://localhost:3000/**` pour le développement).
+6. Vérifier en ligne : connexion, nouvelle plaquette, import d'image, téléchargement du PDF,
+   invitation (le lien doit commencer par l'adresse publique), installation sur téléphone.
+
+Mise à jour de Playwright : changer la version dans `package.json` **et** dans la première ligne du `Dockerfile`.
 
 ## Structure
 

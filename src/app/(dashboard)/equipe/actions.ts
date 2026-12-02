@@ -12,7 +12,7 @@ export type InviteState =
 export type MemberResult = { ok: true } | { ok: false; message: string };
 
 const LAST_ADMIN = "Il doit rester au moins un administrateur actif : désignez-en un autre avant.";
-const site = () => (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const site = () => (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 /** Lien personnel qui ouvre la session puis mène au choix du mot de passe. */
 function passwordLink(hashedToken: string, type: "invite" | "recovery") {
