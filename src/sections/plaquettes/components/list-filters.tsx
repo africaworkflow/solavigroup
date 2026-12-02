@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 import styles from "./list-filters.module.css";
 
 type Option = { value: string; label: string };
@@ -26,6 +26,8 @@ export function ListFilters({
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // La liste reste affichée pendant la mise à jour ; un indicateur dit que la demande est partie.
+  const [pending, startTransition] = useTransition();
   // La recherche garde sa saisie en cours ; elle se vide quand les filtres sont effacés ailleurs.
   const [text, setText] = useState(q);
   const [prevQ, setPrevQ] = useState(q);
@@ -38,7 +40,7 @@ export function ListFilters({
     if (!form.current) return;
     const params = new URLSearchParams();
     for (const [k, v] of new FormData(form.current)) if (typeof v === "string" && v.trim()) params.set(k, v.trim());
-    router.replace(`/plaquettes${params.size ? `?${params}` : ""}`, { scroll: false });
+    startTransition(() => router.replace(`/plaquettes${params.size ? `?${params}` : ""}`, { scroll: false }));
   };
 
   return (
@@ -47,6 +49,7 @@ export function ListFilters({
       role="search"
       action="/plaquettes"
       className={styles.form}
+      aria-busy={pending}
       onSubmit={(e) => {
         e.preventDefault();
         apply();
@@ -99,6 +102,9 @@ export function ListFilters({
           ))}
         </select>
       </div>
+      <p className={styles.pending} role="status" aria-live="polite">
+        {pending ? "Mise à jour de la liste…" : ""}
+      </p>
       <noscript>
         <button type="submit" className="btn btn--secondary btn--compact">
           Filtrer

@@ -13,12 +13,12 @@ const ORDER: Record<Status, number> = { active: 0, invited: 1, removed: 2 };
  * et dans les actions ; la base le vérifie encore (règles RLS).
  */
 export default async function EquipePage() {
-  const me = await requireAdmin();
   const supabase = await createClient();
-  const { data } = await supabase
-    .from("users")
-    .select("id, first_name, last_name, email, role, status")
-    .order("first_name");
+  // Contrôle du rôle et liste de l'équipe en parallèle ; la page ne s'affiche qu'après le contrôle.
+  const [me, { data }] = await Promise.all([
+    requireAdmin(),
+    supabase.from("users").select("id, first_name, last_name, email, role, status").order("first_name"),
+  ]);
 
   const members: Member[] = (data ?? [])
     .map((u) => ({

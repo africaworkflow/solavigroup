@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { requireUser } from "@/lib/auth";
 import { SECTIONS } from "@/sections";
 import styles from "./home.module.css";
@@ -52,7 +53,14 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {SECTIONS.map((s) => (s.HomeWidget ? <s.HomeWidget key={s.id} /> : null))}
+      {/* Les blocs des sections arrivent après le reste de l'accueil, sans le retarder. */}
+      {SECTIONS.map((s) =>
+        s.HomeWidget ? (
+          <Suspense key={s.id} fallback={<p className="small muted">Chargement…</p>}>
+            <s.HomeWidget />
+          </Suspense>
+        ) : null,
+      )}
     </>
   );
 }

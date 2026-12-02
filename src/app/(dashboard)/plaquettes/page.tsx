@@ -17,7 +17,6 @@ type Search = { q?: string; gabarit?: string; etat?: string; auteur?: string; pa
 
 /** Écran 3 : toutes les plaquettes de l'équipe, avec recherche et filtres. */
 export default async function PlaquettesPage({ searchParams }: { searchParams: Promise<Search> }) {
-  const user = await requireUser();
   const sp = await searchParams;
   const template = sp.gabarit === "owner" ? (sp.gabarit as BrochureTemplate) : "";
   const status = sp.etat === "draft" || sp.etat === "ready" ? (sp.etat as BrochureStatus) : "";
@@ -25,7 +24,9 @@ export default async function PlaquettesPage({ searchParams }: { searchParams: P
   const q = sp.q ?? "";
   const page = Math.max(1, Number(sp.page) || 1);
 
-  const [{ rows, total }, people] = await Promise.all([
+  // Session, liste et auteurs en parallèle.
+  const [user, { rows, total }, people] = await Promise.all([
+    requireUser(),
     listBrochures({ q, template, status, author, page }),
     listAuthors(),
   ]);

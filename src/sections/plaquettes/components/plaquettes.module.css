@@ -191,3 +191,9 @@
   font-weight: 500;
   white-space: nowrap;
 }
+
+/* Liste en cours de mise à jour (filtre ou recherche) : estompée, toujours lisible. */
+:global(form[aria-busy="true"]) ~ .tableWrap,
+:global(form[aria-busy="true"]) ~ * .tableWrap {
+  opacity: 0.55;
+}

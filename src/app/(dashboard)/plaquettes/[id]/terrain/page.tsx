@@ -9,9 +9,9 @@ import { getBrochure } from "@/sections/plaquettes/server/brochures";
 export const metadata = { title: "Terrain et proposition · Plaquette" };
 
 export default async function TerrainPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireUser();
   const { id } = await params;
-  const brochure = await getBrochure(id);
+  // Session et données en parallèle : une seule attente du serveur de données.
+  const [, brochure] = await Promise.all([requireUser(), getBrochure(id)]);
   if (!brochure) notFound();
 
   return (

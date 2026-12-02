@@ -10,9 +10,9 @@ export const metadata = { title: "Visuel · Plaquette" };
 
 /** Écran 6 : la couverture puis le bandeau de la page 2. */
 export default async function VisuelPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireUser();
   const { id } = await params;
-  const brochure = await getBrochure(id);
+  // Session et données en parallèle : une seule attente du serveur de données.
+  const [, brochure] = await Promise.all([requireUser(), getBrochure(id)]);
   if (!brochure) notFound();
 
   return (

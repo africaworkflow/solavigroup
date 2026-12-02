@@ -13,9 +13,9 @@ export default async function GabaritPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ enregistre?: string }>;
 }) {
-  await requireUser();
   const { id } = await params;
-  const brochure = await getBrochure(id);
+  // Session et données en parallèle : une seule attente du serveur de données.
+  const [, brochure] = await Promise.all([requireUser(), getBrochure(id)]);
   if (!brochure) notFound();
   const { enregistre } = await searchParams;
   return <TemplateStep brochureId={id} action={templateStepAction.bind(null, id)} saved={enregistre === "1"} />;

@@ -13,9 +13,9 @@ export const metadata = { title: "Aperçu et PDF · Plaquette" };
 
 /** Écran 7 : les quatre pages, les vérifications automatiques, le téléchargement. */
 export default async function ApercuPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireUser();
   const { id } = await params;
-  const brochure = await getBrochure(id);
+  // Session et données en parallèle : une seule attente du serveur de données.
+  const [, brochure] = await Promise.all([requireUser(), getBrochure(id)]);
   if (!brochure) notFound();
   const html = renderOwnerBrochure(brochure.data, { visuals: brochureVisuals(brochure) });
 
