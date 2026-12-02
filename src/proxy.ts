@@ -11,7 +11,11 @@ export async function proxy(request: NextRequest) {
 
   // Supabase pas encore configuré (.env.local absent) : seule la connexion s'affiche.
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_PUBLISHABLE_KEY) {
-    return isPublic ? NextResponse.next() : NextResponse.redirect(new URL("/connexion", request.url));
+    if (isPublic) return NextResponse.next();
+    const url = request.nextUrl.clone();
+    url.pathname = "/connexion";
+    url.search = "";
+    return NextResponse.redirect(url);
   }
 
   let response = NextResponse.next({ request });

@@ -68,6 +68,36 @@ export async function requestPasswordReset(_prev: FormState, formData: FormData)
   return { done: true };
 }
 
+const LINK_TYPES = ["invite", "recovery", "email", "magiclink", "signup"] as const;
+type LinkType = (typeof LINK_TYPES)[number];
+
+/**
+ * Lien reçu par e-mail ou messagerie (invitation, mot de passe oublié). Le jeton n'est vérifié
+ * qu'au clic sur le bouton de la page /auth/confirm : les aperçus de lien (WhatsApp, Gmail…)
+ * ouvrent la page mais ne cliquent pas, et ne consomment donc plus le jeton à usage unique.
+ */
+export async function confirmEmailLink(_prev: FormState, formData: FormData): Promise<FormState> {
+  const tokenHash = String(formData.get("token_hash") ?? "");
+  const type = String(formData.get("type") ?? "") as LinkType;
+  const nextParam = String(formData.get("next") ?? "/");
+  // Chemin interne seulement : jamais de redirection vers un autre site.
+  const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/";
+
+  if (!tokenHash || !LINK_TYPES.includes(type)) {
+    return { error: "Ce lien est incomplet." };
+  }
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
+  if (error) {
+    return {
+      error:
+        "Ce lien n’est plus valable : il a déjà servi ou il a expiré. Demandez-en un nouveau à un administrateur de Solavi Group.",
+    };
+  }
+  // Redirection relative : elle part de l'adresse publique du site, pas de l'adresse interne du serveur.
+  redirect(next);
+}
+
 export async function setNewPassword(_prev: FormState, formData: FormData): Promise<FormState> {
   const password = String(formData.get("password") ?? "");
   if (password.length < 8) {

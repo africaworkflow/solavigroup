@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { requestPasswordReset, setNewPassword, signIn, type FormState } from "../actions";
+import { confirmEmailLink, requestPasswordReset, setNewPassword, signIn, type FormState } from "../actions";
 
 const formStyle: React.CSSProperties = { display: "flex", flexDirection: "column", gap: 20 };
 
@@ -131,6 +131,44 @@ export function NewPasswordForm() {
       <button type="submit" className="btn btn--primary">
         {pending ? "Enregistrement…" : "Enregistrer et me connecter"}
       </button>
+    </form>
+  );
+}
+
+/** Page d'arrivée d'un lien d'invitation ou de réinitialisation : un bouton, et la vérification au clic. */
+export function ConfirmLinkForm({ tokenHash, type, next }: { tokenHash: string; type: string; next: string }) {
+  const [state, action, pending] = useActionState(confirmEmailLink, undefined);
+  const invite = type === "invite";
+  const complete = Boolean(tokenHash && type);
+
+  return (
+    <form action={action} style={formStyle}>
+      <Heading
+        eyebrow="Espace interne"
+        title={invite ? "Bienvenue chez Solavi Group" : "Nouveau mot de passe"}
+        lead={
+          invite
+            ? "Votre accès au dashboard est prêt. Choisissez votre mot de passe pour vous connecter."
+            : "Choisissez un nouveau mot de passe pour vous connecter au dashboard."
+        }
+      />
+      <input type="hidden" name="token_hash" value={tokenHash} />
+      <input type="hidden" name="type" value={type} />
+      <input type="hidden" name="next" value={next} />
+      {!complete && (
+        <p className="notice" role="alert">
+          Ce lien est incomplet. Demandez-en un nouveau à un administrateur de Solavi Group.
+        </p>
+      )}
+      <ErrorMessage state={state} />
+      {complete && !state?.error && (
+        <button type="submit" className="btn btn--primary" style={{ fontSize: 16 }}>
+          {pending ? "Vérification…" : invite ? "Choisir mon mot de passe" : "Choisir un nouveau mot de passe"}
+        </button>
+      )}
+      <Link href="/connexion" className="btn btn--link" style={{ alignSelf: "flex-start" }}>
+        Aller à la connexion
+      </Link>
     </form>
   );
 }
