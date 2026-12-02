@@ -6,7 +6,8 @@ import { readFile, removeFile, storeFile } from "@/lib/storage";
 import { createClient } from "@/lib/supabase/server";
 import { renderOwnerPdf } from "../pdf/server";
 import { pdfFileName } from "../templates/owner/format";
-import { DEFAULT_CONTACTS, OWNER_TEMPLATE_VERSION, type ContactLine } from "../templates/owner/schema";
+import { DEFAULT_CONTACTS, OWNER_TEMPLATE_VERSION, type ContactLine, type OwnerBrochureData } from "../templates/owner/schema";
+import { missingFields, readiness } from "../readiness";
 import { brochureVisuals } from "../visuals";
 import { getBrochure, type BrochureRow } from "./brochures";
 
@@ -41,12 +42,21 @@ function fingerprint(b: BrochureRow, contacts: ContactLine[]) {
     .digest("hex");
 }
 
+/** Vérification des données saisies (SPEC §8, complétée) : bloquante pour le téléchargement. */
+function fieldsCheck(data: OwnerBrochureData) {
+  const missing = missingFields(data);
+  return missing.length
+    ? { id: "fields", ok: false, message: `Champs vides : ${missing.join(", ")}.` }
+    : { id: "fields", ok: true, message: "Tous les champs de la plaquette sont remplis." };
+}
+
 /** Rendus en cours, par plaquette : deux demandes simultanées partagent le même rendu. */
 const inflight = new Map<string, Promise<PdfState | null>>();
 
 /**
  * Le PDF à jour d'une plaquette : celui qui est enregistré s'il correspond encore aux données,
- * sinon un nouveau rendu qui remplace l'ancien (SPEC §2). La plaquette passe à « PDF prêt ».
+ * sinon un nouveau rendu qui remplace l'ancien (SPEC §2). Ne change pas l'état de la plaquette :
+ * elle ne passe à « PDF prêt » qu'au téléchargement (markReady).
  */
 export function ensurePdf(brochureId: string): Promise<PdfState | null> {
   const running = inflight.get(brochureId);
@@ -66,7 +76,12 @@ async function ensurePdfOnce(brochureId: string): Promise<PdfState | null> {
   const fileName = pdfFileName(brochure.data.address);
 
   if (brochure.pdfFileId && brochure.pdfHash === hash && brochure.pdfChecks) {
-    return { fileName, sizeBytes: brochure.pdfSizeBytes ?? 0, checks: brochure.pdfChecks, pdfFileId: brochure.pdfFileId };
+    return {
+      fileName,
+      sizeBytes: brochure.pdfSizeBytes ?? 0,
+      checks: [fieldsCheck(brochure.data), ...brochure.pdfChecks],
+      pdfFileId: brochure.pdfFileId,
+    };
   }
 
   // Les images stockées sont servies au moteur de rendu au même chemin que dans l'aperçu.
@@ -103,7 +118,6 @@ async function ensurePdfOnce(brochureId: string): Promise<PdfState | null> {
   const { error } = await supabase
     .from("brochures")
     .update({
-      status: "ready",
       pdf_file_id: pdf.id,
       thumbnail_file_id: thumb.id,
       pdf_hash: hash,
@@ -120,5 +134,26 @@ async function ensurePdfOnce(brochureId: string): Promise<PdfState | null> {
   await removeFile(brochure.pdfFileId);
   await removeFile(brochure.thumbnailFileId);
 
-  return { fileName, sizeBytes: result.pdf.length, checks, pdfFileId: pdf.id };
+  return { fileName, sizeBytes: result.pdf.length, checks: [fieldsCheck(brochure.data), ...checks], pdfFileId: pdf.id };
+}
+
+/**
+ * « Télécharger le PDF » produit un fichier que la liste appelle « PDF prêt » (composant Button) :
+ * la plaquette change d'état au téléchargement, et seulement si elle est complète.
+ */
+export async function markReady(brochureId: string) {
+  await requireUser();
+  const supabase = await createClient();
+  await supabase.from("brochures").update({ status: "ready" }).eq("id", brochureId).eq("status", "draft");
+}
+
+/**
+ * Une plaquette « PDF prêt » qui redevient incomplète (champ vidé, visuel retiré) repasse en brouillon :
+ * la liste ne doit pas annoncer prêt un document qu'on ne peut plus télécharger.
+ */
+export async function demoteIfIncomplete(brochureId: string) {
+  const brochure = await getBrochure(brochureId);
+  if (!brochure || brochure.status !== "ready" || readiness(brochure).ready) return;
+  const supabase = await createClient();
+  await supabase.from("brochures").update({ status: "draft" }).eq("id", brochureId);
 }

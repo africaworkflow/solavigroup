@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { emptyOwnerData, normalizeOwnerData, OWNER_TEMPLATE_VERSION } from "../templates/owner/schema";
+import { demoteIfIncomplete } from "./pdf";
 
 /**
  * Étape 1 : la personne choisit le gabarit, le brouillon est créé à ce moment (SPEC §2).
@@ -45,6 +46,7 @@ export async function saveBrochureData(id: string, data: unknown): Promise<SaveR
   if (error || !row) {
     return { ok: false, error: "L’enregistrement n’a pas abouti. Vérifiez la connexion, puis réessayez." };
   }
+  await demoteIfIncomplete(id);
   revalidatePath("/plaquettes");
   revalidatePath("/");
   return { ok: true, savedAt: row.updated_at as string };
@@ -55,4 +57,30 @@ export async function templateStepAction(id: string, formData: FormData) {
   await requireUser();
   if (formData.get("intent") === "save") redirect(`/plaquettes/${id}/gabarit?enregistre=1`);
   redirect(`/plaquettes/${id}/terrain`);
+}
+
+/**
+ * Supprimer une plaquette et ses fichiers (visuels, PDF, vignette). Réservé à son auteur
+ * ou à un administrateur (règle RLS de la migration 0004). Définitif.
+ */
+export async function deleteBrochure(id: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  await requireUser();
+  const supabase = await createClient();
+  const { data: deleted, error } = await supabase.from("brochures").delete().eq("id", id).select("id");
+  if (error || !deleted?.length) {
+    return {
+      ok: false,
+      error: "Cette plaquette n’a pas pu être supprimée : seuls son auteur et les administrateurs peuvent le faire.",
+    };
+  }
+  // Fichiers de la plaquette : tout ce qui est rangé sous brochures/{id}/.
+  const prefix = `brochures/${id}/`;
+  const { data: files } = await supabase.from("files").select("id, storage_key").like("storage_key", `${prefix}%`);
+  if (files?.length) {
+    await supabase.storage.from("files").remove(files.map((f) => f.storage_key));
+    await supabase.from("files").delete().in("id", files.map((f) => f.id));
+  }
+  revalidatePath("/plaquettes");
+  revalidatePath("/");
+  return { ok: true };
 }

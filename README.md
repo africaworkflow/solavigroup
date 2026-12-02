@@ -140,6 +140,12 @@ Toute la plateforme, de la connexion à l'usage, doit fonctionner sur téléphon
 
 ## Règles qui priment
 
-- Le système signale, il n'empêche jamais. Seule exception : on ne peut pas retirer le dernier administrateur (garanti en base par un déclencheur).
+- Le système signale, il n'empêche pas, avec deux exceptions :
+  - on ne peut pas retirer le dernier administrateur (garanti en base par un déclencheur) ;
+  - **décision du 2 déc. 2026, qui modifie la SPEC** : le PDF ne se télécharge pas tant qu'un champ
+    essentiel est vide ou qu'un des deux visuels manque (`src/sections/plaquettes/readiness.ts`).
+    Les points de mise en page (montant, titre, débordement) restent des avertissements.
+- Une plaquette passe à « PDF prêt » au téléchargement, et repasse en brouillon si elle redevient incomplète.
+- Suppression d'une plaquette (menu « … » de la liste) : par son auteur ou un administrateur (migration 0004).
 - Couleurs, polices et mesures viennent des jetons (`var(--forest)`…), jamais de valeurs en dur.
 - Les polices Sora et Geist sont embarquées (`src/app/fonts/`), jamais chargées depuis Google Fonts.

@@ -7,6 +7,7 @@ import styles from "@/sections/plaquettes/components/plaquettes.module.css";
 import { getBrochure } from "@/sections/plaquettes/server/brochures";
 import { pdfFileName } from "@/sections/plaquettes/templates/owner/format";
 import { renderOwnerBrochure } from "@/sections/plaquettes/templates/owner/render";
+import { readiness, readinessMessage } from "@/sections/plaquettes/readiness";
 import { brochureVisuals } from "@/sections/plaquettes/visuals";
 
 export const metadata = { title: "Aperçu et PDF · Plaquette" };
@@ -26,7 +27,12 @@ export default async function ApercuPage({ params }: { params: Promise<{ id: str
       </p>
       <h1 className={styles.title}>Aperçu et PDF</h1>
       <Stepper current="apercu" brochureId={id} />
-      <ApercuStep brochureId={id} html={html} fileName={pdfFileName(brochure.data.address)} />
+      <ApercuStep
+        brochureId={id}
+        html={html}
+        fileName={pdfFileName(brochure.data.address)}
+        blockedReason={readinessMessage(readiness(brochure))}
+      />
     </div>
   );
 }

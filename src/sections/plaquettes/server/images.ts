@@ -3,6 +3,7 @@ import sharp, { type OutputInfo } from "sharp";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { removeFile, storeFile } from "@/lib/storage";
+import { demoteIfIncomplete } from "./pdf";
 
 /** 1600 px de large suffisent pour une page de 794 px (SPEC §6). */
 const MAX_WIDTH = 1600;
@@ -73,4 +74,5 @@ export async function removeBrochureImage(brochureId: string, slot: Slot) {
   const update = slot === "cover" ? { cover_file_id: null } : { page2_file_id: null, page2_kind: null };
   await supabase.from("brochures").update(update).eq("id", brochureId);
   await removeFile(slot === "cover" ? brochure.cover_file_id : brochure.page2_file_id);
+  await demoteIfIncomplete(brochureId);
 }

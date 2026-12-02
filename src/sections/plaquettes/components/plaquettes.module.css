@@ -197,3 +197,18 @@
 :global(form[aria-busy="true"]) ~ * .tableWrap {
   opacity: 0.55;
 }
+
+.rowActions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+a.rowTitle {
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.rowTitle:hover {
+  text-decoration: underline;
+}

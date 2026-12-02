@@ -17,6 +17,7 @@ const PAGES = ["Couverture", "La proposition", "La résidence", "L’équipe"];
 
 /** Où corriger un point à revoir. */
 const FIX: Record<string, { step: string; label: string }> = {
+  fields: { step: "terrain", label: "Compléter les données" },
   amounts: { step: "terrain", label: "Modifier les chiffres" },
   "cover-title": { step: "terrain", label: "Modifier le titre" },
   overflow: { step: "terrain", label: "Raccourcir le programme" },
@@ -24,11 +25,12 @@ const FIX: Record<string, { step: string; label: string }> = {
   visuals: { step: "visuel", label: "Ajouter le visuel" },
 };
 
-/** Les six vérifications de l'écran 7 (SPEC §8), à partir des contrôles du rendu. */
+/** Les vérifications de l'écran 7 : champs saisis, puis les six de la SPEC §8, à partir du rendu. */
 function displayed(checks: Check[]): Check[] {
   const byId = Object.fromEntries(checks.map((c) => [c.id, c]));
   const fontOk = (byId.fonts?.ok ?? true) && (byId.glyphs?.ok ?? true);
   const list: (Check | undefined)[] = [
+    byId.fields,
     byId.amounts,
     {
       id: "fonts",
@@ -47,7 +49,18 @@ function displayed(checks: Check[]): Check[] {
 }
 
 /** Écran 7 : les quatre pages, les vérifications indicatives, le téléchargement. */
-export function ApercuStep({ brochureId, html, fileName }: { brochureId: string; html: string; fileName: string }) {
+export function ApercuStep({
+  brochureId,
+  html,
+  fileName,
+  blockedReason,
+}: {
+  brochureId: string;
+  html: string;
+  fileName: string;
+  /** Ce qui manque pour télécharger (champ vide, visuel absent) ; vide si la plaquette est complète. */
+  blockedReason: string;
+}) {
   const [state, setState] = useState<State>({ status: "loading" });
 
   const run = useCallback(async () => {
@@ -138,8 +151,8 @@ export function ApercuStep({ brochureId, html, fileName }: { brochureId: string;
             </ul>
           )}
           <p className={styles.note}>
-            Ces vérifications sont indicatives. Un point à revoir est signalé ici, et le PDF reste téléchargeable dans
-            tous les cas.
+            Un champ vide ou un visuel manquant empêche le téléchargement. Les autres points sont des avertissements :
+            le PDF reste téléchargeable.
           </p>
         </section>
 
@@ -149,15 +162,33 @@ export function ApercuStep({ brochureId, html, fileName }: { brochureId: string;
             <p className={styles.fileName}>{state.status === "done" ? state.fileName : fileName}</p>
             <p className={styles.fileMeta}>4 pages A4{size ? ` · ${size}` : ""}</p>
           </div>
-          <a href={`/plaquettes/${brochureId}/pdf`} className="btn btn--primary">
-            <DownloadIcon />
-            Télécharger le PDF
-          </a>
-          <p className={styles.fileNote}>
-            {state.status === "done"
-              ? "La plaquette est enregistrée dans la liste avec l’état « PDF prêt ». Elle reste modifiable."
-              : "Le PDF est enregistré dans la liste dès qu’il est prêt. La plaquette reste modifiable."}
-          </p>
+          {blockedReason ? (
+            <>
+              <button type="button" className="btn btn--primary" disabled aria-describedby="blocked-reason">
+                <DownloadIcon />
+                Télécharger le PDF
+              </button>
+              <p id="blocked-reason" className="notice">
+                <span>
+                  {blockedReason}{" "}
+                  <Link href={`/plaquettes/${brochureId}/terrain`}>Compléter les données</Link>
+                  {" · "}
+                  <Link href={`/plaquettes/${brochureId}/visuel`}>Ajouter les visuels</Link>
+                </span>
+              </p>
+            </>
+          ) : (
+            <>
+              <a href={`/plaquettes/${brochureId}/pdf`} className="btn btn--primary">
+                <DownloadIcon />
+                Télécharger le PDF
+              </a>
+              <p className={styles.fileNote}>
+                Au téléchargement, la plaquette passe à l’état « PDF prêt » dans la liste. Elle reste modifiable
+                ensuite.
+              </p>
+            </>
+          )}
         </aside>
       </div>
 
