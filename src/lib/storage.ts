@@ -1,5 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 
 /** Stockage privé du socle (SPEC §4, table files) : bucket « files », accès par lien signé. */
@@ -18,8 +19,10 @@ export async function storeFile(input: {
   width?: number;
   height?: number;
   authorId: string;
+  /** Client à employer ; par défaut celui de la session. Les tâches de fond passent le client à clé secrète. */
+  client?: SupabaseClient;
 }): Promise<StoredFile> {
-  const supabase = await createClient();
+  const supabase = input.client ?? (await createClient());
   const storageKey = `${input.folder}/${randomUUID()}.${input.extension}`;
   const { error: uploadError } = await supabase.storage
     .from(BUCKET)
@@ -45,9 +48,9 @@ export async function storeFile(input: {
   return { id: data.id, storageKey, mimeType: input.mimeType, sizeBytes: input.body.length };
 }
 
-async function fileRow(fileId: string) {
+async function fileRow(fileId: string, client?: SupabaseClient) {
   if (!/^[0-9a-f-]{36}$/i.test(fileId)) return null;
-  const supabase = await createClient();
+  const supabase = client ?? (await createClient());
   const { data } = await supabase.from("files").select("id, storage_key, mime_type").eq("id", fileId).maybeSingle();
   return data as { id: string; storage_key: string; mime_type: string } | null;
 }
@@ -64,21 +67,24 @@ export async function signedUrl(fileId: string, downloadName?: string): Promise<
 }
 
 /** Contenu d'un fichier, pour le rendu PDF (aucun accès réseau depuis Chromium). */
-export async function readFile(fileId: string): Promise<{ body: Buffer; contentType: string } | null> {
-  const row = await fileRow(fileId);
+export async function readFile(
+  fileId: string,
+  client?: SupabaseClient,
+): Promise<{ body: Buffer; contentType: string } | null> {
+  const row = await fileRow(fileId, client);
   if (!row) return null;
-  const supabase = await createClient();
+  const supabase = client ?? (await createClient());
   const { data } = await supabase.storage.from(BUCKET).download(row.storage_key);
   if (!data) return null;
   return { body: Buffer.from(await data.arrayBuffer()), contentType: row.mime_type };
 }
 
 /** Retire un fichier remplacé (stockage et table). Sans effet si l'identifiant est vide. */
-export async function removeFile(fileId: string | null | undefined) {
+export async function removeFile(fileId: string | null | undefined, client?: SupabaseClient) {
   if (!fileId) return;
-  const row = await fileRow(fileId);
+  const row = await fileRow(fileId, client);
   if (!row) return;
-  const supabase = await createClient();
+  const supabase = client ?? (await createClient());
   await supabase.storage.from(BUCKET).remove([row.storage_key]);
   await supabase.from("files").delete().eq("id", fileId);
 }

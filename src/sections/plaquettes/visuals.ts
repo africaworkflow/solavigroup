@@ -25,8 +25,9 @@ export function brochureVisuals(b: {
       ? {
           src: fileUrl(b.page2FileId),
           kind: b.page2Kind === "illustration" ? "generated" : b.page2Kind === "plan" ? "plan" : "import",
-          caption: b.data.page2_caption,
-          alt: "Visuel de la page 2",
+          caption:
+            b.data.page2_caption || (b.page2Kind === "plan" ? "Plan de situation de la parcelle, d’après le plan cadastral." : ""),
+          alt: b.page2Kind === "plan" ? "Plan de situation de la parcelle" : "Visuel de la page 2",
         }
       : null,
   };

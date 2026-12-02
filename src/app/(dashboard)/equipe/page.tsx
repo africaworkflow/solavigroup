@@ -15,10 +15,20 @@ const ORDER: Record<Status, number> = { active: 0, invited: 1, removed: 2 };
 export default async function EquipePage() {
   const supabase = await createClient();
   // Contrôle du rôle et liste de l'équipe en parallèle ; la page ne s'affiche qu'après le contrôle.
-  const [me, { data }] = await Promise.all([
+  const [me, { data }, { data: readings }] = await Promise.all([
     requireAdmin(),
     supabase.from("users").select("id, first_name, last_name, email, role, status").order("first_name"),
+    // Dépense d'IA : lectures de plans pour l'instant ; la génération d'illustrations (lot 5) s'y ajoutera.
+    supabase.from("plan_readings").select("cost_usd, created_at").not("cost_usd", "is", null),
   ]);
+  const monthStart = new Date();
+  monthStart.setUTCDate(1);
+  monthStart.setUTCHours(0, 0, 0, 0);
+  const costs = (readings ?? []).map((r) => ({ cost: Number(r.cost_usd), at: new Date(r.created_at) }));
+  const plansThisMonth = costs.filter((r) => r.at >= monthStart);
+  const usd = (n: number) => `${n.toFixed(2).replace(".", ",")} $`;
+  const spendMonth = plansThisMonth.reduce((s, r) => s + r.cost, 0);
+  const spendTotal = costs.reduce((s, r) => s + r.cost, 0);
 
   const members: Member[] = (data ?? [])
     .map((u) => ({
@@ -56,22 +66,27 @@ export default async function EquipePage() {
 
           <div className={styles.spend}>
             <div className={styles.sectionHead}>
-              <h2 className="section-title">Génération d’images</h2>
+              <h2 className="section-title">Génération d’images et lecture de plans</h2>
               <p className={styles.count} style={{ textTransform: "capitalize" }}>
                 {month}
               </p>
             </div>
             <div className={styles.figures}>
-              {["Images générées", "Dépense du mois", "Depuis le début"].map((label) => (
-                <div key={label} className={styles.figure}>
-                  <p className={styles.figureLabel}>{label}</p>
-                  <p className={styles.figureValue}>—</p>
+              {[
+                { label: "Images générées", value: "—" },
+                { label: "Plans lus ce mois", value: String(plansThisMonth.length) },
+                { label: "Dépense du mois", value: usd(spendMonth) },
+                { label: "Depuis le début", value: usd(spendTotal) },
+              ].map((f) => (
+                <div key={f.label} className={styles.figure}>
+                  <p className={styles.figureLabel}>{f.label}</p>
+                  <p className={styles.figureValue}>{f.value}</p>
                 </div>
               ))}
             </div>
             <p className={styles.spendNote}>
-              Les chiffres apparaîtront avec la génération d’illustrations. Pour information : aucun plafond ne bloque la
-              génération.
+              Montants en dollars, facturés par le fournisseur d’IA (Anthropic). Les images générées s’ajouteront avec la
+              génération d’illustrations. Pour information : aucun plafond ne bloque.
             </p>
           </div>
         </section>

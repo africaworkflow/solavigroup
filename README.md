@@ -14,7 +14,7 @@ Pile : Next.js 16 (TypeScript) · Supabase (PostgreSQL, authentification, stocka
 | 3 | Saisie (étapes 1-2), brouillons, liste | Fait : aperçu en direct, enregistrement automatique, recherche et filtres (2 déc. 2026) |
 | 4 | Visuels importés, aperçu final, vérifications | Fait : import, PDF enregistré « PDF prêt », vignette, remplacement (2 déc. 2026) |
 | 5 | Génération d'illustrations | À faire |
-| 6 | Plan de situation | À faire |
+| 6 | Plan de situation | Fait : lecture automatique (Claude, deux passes), plan redessiné, correction du tracé (2 déc. 2026) |
 | 7 | Équipe et accès (invitations) | Fait : invitation par lien, rôles, retrait et rétablissement d'accès (2 déc. 2026) |
 
 ## Démarrer
@@ -120,6 +120,20 @@ Le socle ne change pas.
 - Images importées : réduites dans le navigateur avant l'envoi, puis à 1600 px de large en JPEG côté
   serveur ; stockage privé, affichage par lien signé (`/plaquettes/fichiers/{id}`).
 - Limite connue : avec 4 typologies, « 105 à 130 m² » ne tient pas dans sa carte ; la vérification le signale.
+
+## Plan de situation (lot 6)
+
+- Étape 3 → page 2 → « Plan de situation » : on importe une photo ou un scan du plan cadastral (image ; PDF pas
+  encore pris en charge). La lecture tourne en tâche de fond (~2 min, ~0,25 $) avec Claude Opus 5.5
+  (`ANTHROPIC_API_KEY`, modèle modifiable par `CLAUDE_VISION_MODEL`) : passe 1 sur le plan entier (cartouche,
+  nord, parcelle), passe 2 sur un gros plan (parcelles voisines, rond-point). Code : `src/sections/plaquettes/plan/`.
+- Le plan est redessiné aux couleurs de la charte (SVG 794 × 290) et devient le bandeau de la page 2.
+  Lot, surface et titre foncier lus remplissent les champs vides ; une valeur différente est proposée, jamais imposée.
+- « Corriger le tracé » : coins déplaçables à la souris, au doigt ou au clavier.
+- La lecture et ses corrections sont rangées dans `plan_readings` (migration 0005), avec leur coût, affiché dans
+  « Équipe et accès ». Écart à la SPEC : elles ne sont pas dans `brochures.data.plan`, pour que l'enregistrement
+  automatique de la saisie ne puisse jamais les écraser.
+- Essai hors interface : `npm run essai:plan -- "docs/plans-cadastraux/plan.jpg"` (résultats dans `out/plans/`).
 
 ## Responsive et application installable (PWA)
 

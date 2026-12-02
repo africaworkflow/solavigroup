@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+
+# Plans cadastraux : documents officiels, jamais sur GitHub
+/docs/plans-cadastraux/

@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/auth";
 import { Stepper } from "@/sections/plaquettes/components/stepper";
 import { VisualForm } from "@/sections/plaquettes/components/visual-form";
 import styles from "@/sections/plaquettes/components/plaquettes.module.css";
+import { latestPlan } from "@/sections/plaquettes/plan/jobs";
 import { getBrochure } from "@/sections/plaquettes/server/brochures";
 
 export const metadata = { title: "Visuel · Plaquette" };
@@ -12,7 +13,7 @@ export const metadata = { title: "Visuel · Plaquette" };
 export default async function VisuelPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   // Session et données en parallèle : une seule attente du serveur de données.
-  const [, brochure] = await Promise.all([requireUser(), getBrochure(id)]);
+  const [, brochure, latest] = await Promise.all([requireUser(), getBrochure(id), latestPlan(id)]);
   if (!brochure) notFound();
 
   return (
@@ -28,6 +29,7 @@ export default async function VisuelPage({ params }: { params: Promise<{ id: str
         initialCover={brochure.coverFileId}
         initialPage2={brochure.page2FileId}
         initialPage2Kind={brochure.page2Kind}
+        initialPlan={latest?.plan ?? null}
       />
     </div>
   );
