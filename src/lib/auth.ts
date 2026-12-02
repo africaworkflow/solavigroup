@@ -52,6 +52,9 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 export async function requireUser(): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!user) redirect("/connexion");
+  // Une personne invitée qui a ouvert son lien doit d'abord choisir son mot de passe :
+  // tant qu'elle ne l'a pas fait, son compte n'est pas actif et le dashboard ne lui est pas ouvert.
+  if (user.status === "invited") redirect("/nouveau-mot-de-passe");
   return user;
 }
 

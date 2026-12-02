@@ -136,7 +136,18 @@ export function NewPasswordForm() {
 }
 
 /** Page d'arrivée d'un lien d'invitation ou de réinitialisation : un bouton, et la vérification au clic. */
-export function ConfirmLinkForm({ tokenHash, type, next }: { tokenHash: string; type: string; next: string }) {
+export function ConfirmLinkForm({
+  tokenHash,
+  type,
+  next,
+  signedInAs,
+}: {
+  tokenHash: string;
+  type: string;
+  next: string;
+  /** Personne déjà connectée dans ce navigateur, le cas échéant. */
+  signedInAs: string | null;
+}) {
   const [state, action, pending] = useActionState(confirmEmailLink, undefined);
   const invite = type === "invite";
   const complete = Boolean(tokenHash && type);
@@ -161,13 +172,32 @@ export function ConfirmLinkForm({ tokenHash, type, next }: { tokenHash: string; 
         </p>
       )}
       <ErrorMessage state={state} />
+      {complete && signedInAs && !state?.error && (
+        <p className="notice" role="alert">
+          <span>
+            <strong style={{ fontWeight: 500 }}>Vous êtes déjà connecté en tant que {signedInAs}.</strong> Ce lien
+            ouvre le compte de la personne invitée : envoyez-le-lui plutôt que de l’ouvrir ici. Si vous continuez, ce
+            navigateur passera sur son compte.
+          </span>
+        </p>
+      )}
       {complete && !state?.error && (
-        <button type="submit" className="btn btn--primary" style={{ fontSize: 16 }}>
-          {pending ? "Vérification…" : invite ? "Choisir mon mot de passe" : "Choisir un nouveau mot de passe"}
+        <button
+          type="submit"
+          className={signedInAs ? "btn btn--secondary" : "btn btn--primary"}
+          style={{ fontSize: 16 }}
+        >
+          {pending
+            ? "Vérification…"
+            : signedInAs
+              ? "Continuer quand même"
+              : invite
+                ? "Choisir mon mot de passe"
+                : "Choisir un nouveau mot de passe"}
         </button>
       )}
-      <Link href="/connexion" className="btn btn--link" style={{ alignSelf: "flex-start" }}>
-        Aller à la connexion
+      <Link href={signedInAs ? "/" : "/connexion"} className={signedInAs ? "btn btn--primary" : "btn btn--link"} style={{ alignSelf: signedInAs ? "stretch" : "flex-start" }}>
+        {signedInAs ? "Revenir au dashboard" : "Aller à la connexion"}
       </Link>
     </form>
   );

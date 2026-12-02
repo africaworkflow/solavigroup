@@ -55,8 +55,9 @@ export function LinkPanel({ name, email, link, onClose }: { name: string; email:
         )}
       </div>
       <p className="field__help">
-        Le lien ne sert qu’une fois et expire (1 heure par défaut, réglable dans Supabase). « Renvoyer le lien » en
-        produit un nouveau.
+        <strong style={{ fontWeight: 500, color: "var(--ink)" }}>N’ouvrez pas ce lien vous-même :</strong> il
+        connecterait votre navigateur au compte de cette personne. Il ne sert qu’une fois et expire (1 heure par défaut,
+        réglable dans Supabase) ; « Renvoyer le lien » en produit un nouveau.
       </p>
     </div>
   );
