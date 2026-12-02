@@ -45,7 +45,8 @@ part de l'image officielle Playwright (Chromium de la même version que la dépe
 2. **Variables** du service (*Variables*), les mêmes que `.env.local` :
    `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`,
    et `SITE_URL=https://dashboard.solavigroup.com` (l'adresse publique définitive).
-3. **Domaine** : *Settings → Networking → Custom Domain* → `dashboard.solavigroup.com`, port 3000.
+3. **Domaine** : *Settings → Networking → Custom Domain* → `dashboard.solavigroup.com`, port **8080** (celui que Railway
+   détecte : il fournit la variable `PORT`, qui l’emporte sur le 3000 du Dockerfile).
    Railway affiche un enregistrement **CNAME** (et parfois un **TXT** de vérification).
 4. **IONOS** → *Domaines & SSL* → le domaine → *DNS* → ajouter le CNAME `dashboard` → cible donnée par
    Railway (et le TXT s'il est demandé). Propagation : de quelques minutes à quelques heures ;
