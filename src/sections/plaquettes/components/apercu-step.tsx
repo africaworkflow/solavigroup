@@ -17,7 +17,7 @@ const PAGES = ["Couverture", "La proposition", "La résidence", "L’équipe"];
 
 /** Où corriger un point à revoir. */
 const FIX: Record<string, { step: string; label: string }> = {
-  fields: { step: "terrain", label: "Compléter les données" },
+  fields: { step: "terrain?completer=1", label: "Compléter les données" },
   amounts: { step: "terrain", label: "Modifier les chiffres" },
   "cover-title": { step: "terrain", label: "Modifier le titre" },
   overflow: { step: "terrain", label: "Raccourcir le programme" },
@@ -171,7 +171,7 @@ export function ApercuStep({
               <p id="blocked-reason" className="notice">
                 <span>
                   {blockedReason}{" "}
-                  <Link href={`/plaquettes/${brochureId}/terrain`}>Compléter les données</Link>
+                  <Link href={`/plaquettes/${brochureId}/terrain?completer=1`}>Compléter les données</Link>
                   {" · "}
                   <Link href={`/plaquettes/${brochureId}/visuel`}>Ajouter les visuels</Link>
                 </span>

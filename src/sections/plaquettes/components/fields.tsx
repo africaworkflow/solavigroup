@@ -30,6 +30,8 @@ type BaseProps = {
   counter?: React.ReactNode;
   onFocus?: () => void;
   className?: string;
+  /** Identifiant stable du champ, pour y mener depuis l'étape 4 (« Compléter les données »). */
+  fieldId?: string;
 };
 
 export function TextField({
@@ -43,13 +45,15 @@ export function TextField({
   className,
   placeholder,
   multiline,
+  fieldId,
 }: BaseProps & {
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
   multiline?: boolean;
 }) {
-  const id = useId();
+  const autoId = useId();
+  const id = fieldId ?? autoId;
   const describedBy = [help ? `${id}-help` : "", review ? `${id}-review` : ""].filter(Boolean).join(" ") || undefined;
   return (
     <div className={`field ${className ?? ""}`}>
@@ -105,6 +109,7 @@ export function NumberField({
   className,
   grouped,
   ariaLabel,
+  fieldId,
 }: BaseProps & {
   value: number | null;
   onChange: (v: number | null) => void;
@@ -112,7 +117,8 @@ export function NumberField({
   grouped?: boolean;
   ariaLabel?: string;
 }) {
-  const id = useId();
+  const autoId = useId();
+  const id = fieldId ?? autoId;
   const format = (n: number | null) => (n === null ? "" : grouped ? groupDigits(n) : String(n).replace(".", ","));
   const [text, setText] = useState(() => format(value));
   const { invalid } = parseNumber(text);

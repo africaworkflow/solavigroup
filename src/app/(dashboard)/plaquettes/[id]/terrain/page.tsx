@@ -8,7 +8,13 @@ import { getBrochure } from "@/sections/plaquettes/server/brochures";
 
 export const metadata = { title: "Terrain et proposition · Plaquette" };
 
-export default async function TerrainPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function TerrainPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ completer?: string }>;
+}) {
   const { id } = await params;
   // Session et données en parallèle : une seule attente du serveur de données.
   const [, brochure] = await Promise.all([requireUser(), getBrochure(id)]);
@@ -24,7 +30,7 @@ export default async function TerrainPage({ params }: { params: Promise<{ id: st
         {brochure.data.address ? `Plaquette propriétaire, ${brochure.data.address}` : "Nouvelle plaquette propriétaire"}
       </h1>
       <Stepper current="terrain" brochureId={id} />
-      <TerrainForm brochureId={id} initialData={brochure.data} />
+      <TerrainForm brochureId={id} initialData={brochure.data} completing={(await searchParams).completer === "1"} />
     </div>
   );
 }

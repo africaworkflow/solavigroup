@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useMemo, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { floorCount, floorsLabel, formatAmount, formatHeight } from "../templates/owner/format";
 import { defaultProgramLead, renderOwnerBrochure } from "../templates/owner/render";
 import { POSITIONS, type OwnerBrochureData, type Position } from "../templates/owner/schema";
+import { missingFieldKeys } from "../readiness";
 import { NumberField, Review, TextField } from "./fields";
 import { LivePreview } from "./live-preview";
 import { saveMessage, useAutosave } from "./use-autosave";
@@ -17,13 +18,39 @@ const TITLE_MAX = 45;
  * Écran 5 : terrain et proposition. Chaque champ modifié met l'aperçu à jour ; la saisie est
  * enregistrée automatiquement, et « Enregistrer le brouillon » le fait tout de suite.
  */
-export function TerrainForm({ brochureId, initialData }: { brochureId: string; initialData: OwnerBrochureData }) {
+export function TerrainForm({
+  brochureId,
+  initialData,
+  completing = false,
+}: {
+  brochureId: string;
+  initialData: OwnerBrochureData;
+  /** Arrivée depuis « Compléter les données » (étape 4) : champs vides signalés, focus sur le premier. */
+  completing?: boolean;
+}) {
   const router = useRouter();
   const [data, setData] = useState(initialData);
   const [page, setPage] = useState(2);
   const [levelsOpen, setLevelsOpen] = useState(false);
   const [navigating, startNavigation] = useTransition();
   const { saveState, save } = useAutosave(brochureId, data, initialData);
+  /** Lignes du titre mesurées sur la couverture de l'aperçu : la même mesure qu'à l'étape 4. */
+  const [titleLines, setTitleLines] = useState<number | null>(null);
+
+  // Venant de l'étape 4 : amener la personne au premier champ vide.
+  useEffect(() => {
+    if (!completing) return;
+    const first = missingFieldKeys(initialData)[0];
+    if (!first) return;
+    // Après la gestion du focus de la navigation par Next.js, qui passe juste avant.
+    const timer = setTimeout(() => {
+      const el = document.getElementById(`champ-${first}`);
+      if (!el) return;
+      el.scrollIntoView({ block: "center" });
+      el.focus({ preventScroll: true });
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [completing, initialData]);
 
   const update = useCallback(<K extends keyof OwnerBrochureData>(key: K, value: OwnerBrochureData[K]) => {
     setData((d) => ({ ...d, [key]: value }));
@@ -40,6 +67,10 @@ export function TerrainForm({ brochureId, initialData }: { brochureId: string; i
   const amountText = formatAmount(data.amount_fcfa);
   const heightOk = !data.height.trim() || floorCount(data.height) !== null;
   const focus = (p: number) => () => setPage(p);
+  // Champs essentiels encore vides : signalés quand on vient de l'étape 4 pour les compléter.
+  const missing = new Set(completing ? missingFieldKeys(data) : []);
+  const toFill = (key: keyof OwnerBrochureData) =>
+    missing.has(key) ? "À remplir pour pouvoir télécharger le PDF." : undefined;
 
   return (
     <div className={styles.layout}>
@@ -57,7 +88,14 @@ export function TerrainForm({ brochureId, initialData }: { brochureId: string; i
         {/* ─── Le terrain ─── */}
         <fieldset className={styles.group}>
           <legend className={styles.legend}>Le terrain</legend>
-          <TextField label="Adresse" value={data.address} onChange={(v) => update("address", v)} onFocus={focus(2)} />
+          <TextField
+            fieldId="champ-address"
+            label="Adresse"
+            value={data.address}
+            onChange={(v) => update("address", v)}
+            onFocus={focus(2)}
+            review={toFill("address")}
+          />
           <div className={styles.row}>
             <TextField
               className={styles.grow2}
@@ -66,32 +104,44 @@ export function TerrainForm({ brochureId, initialData }: { brochureId: string; i
               onChange={(v) => update("district", v)}
               help="Pour la liste et la recherche ; n’apparaît pas sur la plaquette."
             />
-            <TextField className={styles.grow1} label="Ville" value={data.city} onChange={(v) => update("city", v)} onFocus={focus(1)} />
+            <TextField
+              fieldId="champ-city"
+              className={styles.grow1}
+              label="Ville"
+              value={data.city}
+              onChange={(v) => update("city", v)}
+              onFocus={focus(1)}
+              review={toFill("city")}
+            />
           </div>
           <div className={styles.row}>
             <NumberField
               className={styles.grow1}
+              fieldId="champ-surface_m2"
               label="Surface"
               unit="m²"
               grouped
               value={data.surface_m2}
               onChange={(v) => update("surface_m2", v)}
               onFocus={focus(2)}
+              review={toFill("surface_m2")}
             />
             <TextField
               className={styles.grow2}
+              fieldId="champ-land_title"
               label="Référence foncière"
               value={data.land_title}
               onChange={(v) => update("land_title", v)}
               onFocus={focus(2)}
+              review={toFill("land_title")}
             />
             <TextField className={styles.grow1} label="Lot" value={data.lot} onChange={(v) => update("lot", v)} onFocus={focus(2)} />
           </div>
           <div className={styles.row}>
             <div className={`field ${styles.grow1}`}>
-              <label htmlFor="position">Position</label>
+              <label htmlFor="champ-position">Position</label>
               <select
-                id="position"
+                id="champ-position"
                 className="input"
                 value={data.position}
                 onChange={(e) => update("position", e.target.value as Position | "")}
@@ -102,16 +152,24 @@ export function TerrainForm({ brochureId, initialData }: { brochureId: string; i
                   <option key={p}>{p}</option>
                 ))}
               </select>
+              {toFill("position") && <Review>{toFill("position")}</Review>}
             </div>
             <TextField
               className={styles.grow1}
+              fieldId="champ-height"
               label="Gabarit envisagé"
               value={data.height}
               onChange={(v) => update("height", v)}
               onFocus={focus(3)}
-              placeholder="R+9"
-              help={heightOk && data.height.trim() ? `Page 3 : « ${floorsLabel(data.height)} ».` : undefined}
-              review={heightOk ? undefined : "Écrivez le gabarit sous la forme R+n (par exemple R+9) pour en déduire les étages."}
+              help={
+                heightOk && data.height.trim()
+                  ? `Page 3 : « ${floorsLabel(data.height)} ».`
+                  : "Sous la forme R+n, par exemple R+9 pour un rez-de-chaussée et 9 étages."
+              }
+              review={
+                toFill("height") ??
+                (heightOk ? undefined : "Écrivez le gabarit sous la forme R+n (par exemple R+9) pour en déduire les étages.")
+              }
             />
           </div>
           <TextField
@@ -127,32 +185,39 @@ export function TerrainForm({ brochureId, initialData }: { brochureId: string; i
         <fieldset className={`${styles.group} ${styles.groupRule}`}>
           <legend className={styles.legend}>La proposition</legend>
           <NumberField
+            fieldId="champ-amount_fcfa"
             label="Montant proposé"
             unit="FCFA"
             grouped
             value={data.amount_fcfa}
             onChange={(v) => update("amount_fcfa", v)}
             onFocus={focus(2)}
+            review={toFill("amount_fcfa")}
             help={amountText ? `S’écrira « ${amountText} » sur la plaquette, pour ne jamais se couper.` : undefined}
           />
           <div className={styles.row}>
             <NumberField
               className={styles.grow1}
+              fieldId="champ-share_percent"
               label="Quote-part"
               unit="%"
               value={data.share_percent}
               onChange={(v) => update("share_percent", v)}
               onFocus={focus(2)}
+              review={toFill("share_percent")}
             />
             <NumberField
               className={styles.grow1}
+              fieldId="champ-parking_spaces"
               label="Places de parking"
               value={data.parking_spaces}
               onChange={(v) => update("parking_spaces", v)}
               onFocus={focus(2)}
+              review={toFill("parking_spaces")}
             />
           </div>
           <TextField
+            fieldId="champ-cover_title"
             label="Titre de couverture"
             multiline
             value={data.cover_title}
@@ -160,14 +225,15 @@ export function TerrainForm({ brochureId, initialData }: { brochureId: string; i
             onFocus={focus(1)}
             counter={
               <span className={styles.counter}>
-                {titleLength} / {TITLE_MAX} caractères
+                {titleLength} caractères · {TITLE_MAX} conseillés
               </span>
             }
-            help="Deux lignes, coupées de façon équilibrée. Un retour à la ligne force la coupure."
+            help="Deux lignes sur la couverture, coupées de façon équilibrée. Un retour à la ligne force la coupure."
             review={
-              titleLength > TITLE_MAX
-                ? "Au-delà de 45 caractères, le titre risque de passer sur trois lignes."
-                : undefined
+              toFill("cover_title") ??
+              (titleLines !== null && titleLines > 2
+                ? `Le titre passe sur ${titleLines} lignes en couverture : raccourcissez-le ou placez vous-même la coupure.`
+                : undefined)
             }
           />
         </fieldset>
@@ -319,7 +385,7 @@ export function TerrainForm({ brochureId, initialData }: { brochureId: string; i
       </form>
 
       <aside id="apercu" aria-label="Aperçu de la plaquette" className={styles.preview}>
-        <LivePreview html={html} page={page} onPageChange={setPage} />
+        <LivePreview html={html} page={page} onPageChange={setPage} onTitleLines={setTitleLines} />
         <p className={styles.previewNote}>
           L’aperçu se met à jour à chaque champ modifié. Le visuel se choisit à l’étape suivante.
         </p>

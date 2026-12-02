@@ -18,11 +18,15 @@ const REQUIRED: [keyof OwnerBrochureData, string][] = [
   ["cover_title", "le titre de couverture"],
 ];
 
+const isEmpty = (v: unknown) => v === null || v === undefined || (typeof v === "string" && !v.trim());
+
+/** Clés des champs essentiels encore vides, dans l'ordre du formulaire. */
+export function missingFieldKeys(data: OwnerBrochureData): (keyof OwnerBrochureData)[] {
+  return REQUIRED.filter(([key]) => isEmpty(data[key])).map(([key]) => key);
+}
+
 export function missingFields(data: OwnerBrochureData): string[] {
-  return REQUIRED.filter(([key]) => {
-    const v = data[key];
-    return v === null || v === undefined || (typeof v === "string" && !v.trim());
-  }).map(([, label]) => label);
+  return REQUIRED.filter(([key]) => isEmpty(data[key])).map(([, label]) => label);
 }
 
 export function missingVisuals(b: { coverFileId: string | null; page2FileId: string | null }): string[] {

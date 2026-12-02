@@ -16,10 +16,13 @@ export function LivePreview({
   html,
   page,
   onPageChange,
+  onTitleLines,
 }: {
   html: string;
   page: number;
   onPageChange: (page: number) => void;
+  /** Lignes du titre de couverture, mesurées dans l'aperçu (même règle qu'à l'étape 4). */
+  onTitleLines?: (lines: number) => void;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -43,11 +46,22 @@ export function LivePreview({
     if (!loaded.current || !doc?.body) return;
     const body = /<body[^>]*>([\s\S]*)<\/body>/i.exec(latest.current)?.[1];
     if (body !== undefined && doc.body.innerHTML !== body) doc.body.innerHTML = body;
+    // Mesure après chargement des polices : la largeur des lettres décide des coupures.
+    if (onTitleLines) {
+      doc.fonts.ready.then(() => {
+        const title = doc.querySelector<HTMLElement>('[data-check="cover-title"]');
+        if (!title) return;
+        const lineHeight = parseFloat(doc.defaultView!.getComputedStyle(title).lineHeight);
+        if (lineHeight) onTitleLines(Math.round(title.offsetHeight / lineHeight));
+      });
+    }
   };
 
   useEffect(() => {
     latest.current = html;
     applyLatest();
+    // applyLatest lit les références à jour ; seul un nouveau HTML doit relancer l'effet.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [html]);
 
   return (
